@@ -846,6 +846,37 @@
   </footer>
 </div>
 <script>
+/* Audio grabado: cuatro voces que se turnan; si falta un audio, habla el navegador */
+window.DEAudio = (function(){
+  var BASE = "assets/30nov26/audio/v", VOICES = 4;
+  var S = ["Es regnet.", "Heute regnet es.", "Ich brauche einen Regenschirm.", "Es ist sonnig.", "Wir gehen in den Park.", "Es schneit.", "Im Januar schneit es in Berlin.", "Es ist bewölkt.", "Es ist bewölkt, aber es regnet nicht.", "Es ist windig.", "Es ist sehr windig.", "Mach das Fenster zu!", "Es ist neblig.", "Am Morgen ist es oft neblig.", "Es donnert und blitzt.", "Am Abend donnert und blitzt es.", "Es hagelt.", "Im April hagelt es manchmal.", "Es ist heiß.", "Ich trinke viel Wasser.", "Es sind 31 Grad.", "In Mérida sind es heute 31 Grad.", "Es ist warm.", "Ich brauche keine Jacke.", "Es sind 25 Grad.", "Es sind 25 Grad und sonnig.", "Super!", "Es ist kühl.", "Am Abend ist es kühl.", "Es sind plus 8 Grad.", "Morgen sind es nur plus 8 Grad.", "Es ist kalt.", "Zieh einen Pullover an!", "Es sind minus 2 Grad.", "In der Nacht sind es minus 2 Grad.", "Es sind minus 15 Grad.", "Es sind minus 14 Grad.", "Es sind minus 13 Grad.", "Es sind minus 12 Grad.", "Es sind minus 11 Grad.", "Es sind minus 10 Grad.", "Es sind minus 9 Grad.", "Es sind minus 8 Grad.", "Es sind minus 7 Grad.", "Es sind minus 6 Grad.", "Es sind minus 5 Grad.", "Es sind minus 4 Grad.", "Es sind minus 3 Grad.", "Es ist minus ein Grad.", "Es sind null Grad.", "Es ist ein Grad.", "Es sind 2 Grad.", "Es sind 3 Grad.", "Es sind 4 Grad.", "Es sind 5 Grad.", "Es sind 6 Grad.", "Es sind 7 Grad.", "Es sind 8 Grad.", "Es sind 9 Grad.", "Es sind 10 Grad.", "Es sind 11 Grad.", "Es sind 12 Grad.", "Es sind 13 Grad.", "Es sind 14 Grad.", "Es sind 15 Grad.", "Es sind 16 Grad.", "Es sind 17 Grad.", "Es sind 18 Grad.", "Es sind 19 Grad.", "Es sind 20 Grad.", "Es sind 21 Grad.", "Es sind 22 Grad.", "Es sind 23 Grad.", "Es sind 24 Grad.", "Es sind 26 Grad.", "Es sind 27 Grad.", "Es sind 28 Grad.", "Es sind 29 Grad.", "Es sind 30 Grad.", "Es sind 32 Grad.", "Es sind 33 Grad.", "Es sind 34 Grad.", "Es sind 35 Grad.", "Es sind 36 Grad.", "Es sind 37 Grad.", "Es sind 38 Grad.", "Es sind 39 Grad.", "Es sind 40 Grad.", "Es ist sehr heiß.", "Es ist sehr kalt.", "In Manila regnet es.", "In Manila ist es sonnig.", "In Manila schneit es.", "In Manila ist es bewölkt.", "In Manila ist es windig.", "In Manila ist es neblig.", "In Manila donnert und blitzt es.", "In Manila hagelt es.", "In New York regnet es.", "In New York ist es sonnig.", "In New York schneit es.", "In New York ist es bewölkt.", "In New York ist es windig.", "In New York ist es neblig.", "In New York donnert und blitzt es.", "In New York hagelt es.", "In Berlin regnet es.", "In Berlin ist es sonnig.", "In Berlin schneit es.", "In Berlin ist es bewölkt.", "In Berlin ist es windig.", "In Berlin ist es neblig.", "In Berlin donnert und blitzt es.", "In Berlin hagelt es.", "In Mexiko-Stadt regnet es.", "In Mexiko-Stadt ist es sonnig.", "In Mexiko-Stadt schneit es.", "In Mexiko-Stadt ist es bewölkt.", "In Mexiko-Stadt ist es windig.", "In Mexiko-Stadt ist es neblig.", "In Mexiko-Stadt donnert und blitzt es.", "In Mexiko-Stadt hagelt es.", "In Wien regnet es.", "In Wien ist es sonnig.", "In Wien schneit es.", "In Wien ist es bewölkt.", "In Wien ist es windig.", "In Wien ist es neblig.", "In Wien donnert und blitzt es.", "In Wien hagelt es.", "In Zürich regnet es.", "In Zürich ist es sonnig.", "In Zürich schneit es.", "In Zürich ist es bewölkt.", "In Zürich ist es windig.", "In Zürich ist es neblig.", "In Zürich donnert und blitzt es.", "In Zürich hagelt es.", "In Hamburg regnet es.", "In Hamburg ist es sonnig.", "In Hamburg schneit es.", "In Hamburg ist es bewölkt.", "In Hamburg ist es windig.", "In Hamburg ist es neblig.", "In Hamburg donnert und blitzt es.", "In Hamburg hagelt es.", "In Moskau regnet es.", "In Moskau ist es sonnig.", "In Moskau schneit es.", "In Moskau ist es bewölkt.", "In Moskau ist es windig.", "In Moskau ist es neblig.", "In Moskau donnert und blitzt es.", "In Moskau hagelt es.", "In Madrid regnet es.", "In Madrid ist es sonnig.", "In Madrid schneit es.", "In Madrid ist es bewölkt.", "In Madrid ist es windig.", "In Madrid ist es neblig.", "In Madrid donnert und blitzt es.", "In Madrid hagelt es.", "In Buenos Aires regnet es.", "In Buenos Aires ist es sonnig.", "In Buenos Aires schneit es.", "In Buenos Aires ist es bewölkt.", "In Buenos Aires ist es windig.", "In Buenos Aires ist es neblig.", "In Buenos Aires donnert und blitzt es.", "In Buenos Aires hagelt es.", "In Tokio regnet es.", "In Tokio ist es sonnig.", "In Tokio schneit es.", "In Tokio ist es bewölkt.", "In Tokio ist es windig.", "In Tokio ist es neblig.", "In Tokio donnert und blitzt es.", "In Tokio hagelt es.", "In Oaxaca regnet es.", "In Oaxaca ist es sonnig.", "In Oaxaca schneit es.", "In Oaxaca ist es bewölkt.", "In Oaxaca ist es windig.", "In Oaxaca ist es neblig.", "In Oaxaca donnert und blitzt es.", "In Oaxaca hagelt es.", "In Toronto regnet es.", "In Toronto ist es sonnig.", "In Toronto schneit es.", "In Toronto ist es bewölkt.", "In Toronto ist es windig.", "In Toronto ist es neblig.", "In Toronto donnert und blitzt es.", "In Toronto hagelt es.", "In London regnet es.", "In London ist es sonnig.", "In London schneit es.", "In London ist es bewölkt.", "In London ist es windig.", "In London ist es neblig.", "In London donnert und blitzt es.", "In London hagelt es.", "In Rom regnet es.", "In Rom ist es sonnig.", "In Rom schneit es.", "In Rom ist es bewölkt.", "In Rom ist es windig.", "In Rom ist es neblig.", "In Rom donnert und blitzt es.", "In Rom hagelt es.", "In Kairo regnet es.", "In Kairo ist es sonnig.", "In Kairo schneit es.", "In Kairo ist es bewölkt.", "In Kairo ist es windig.", "In Kairo ist es neblig.", "In Kairo donnert und blitzt es.", "In Kairo hagelt es.", "Welcher Hut gefällt dir am besten?", "Dieser hier ist witzig.", "Der Spruch gefällt mir!", "Findest du?", "Ich finde diesen schöner.", "Die Farbe ist toll.", "Dieser hier!", "Der Filzhut ist elegant.", "Der Zylinder ist altmodisch, aber cool.", "Die Feder ist witzig!", "Welches T-Shirt gefällt dir am besten?", "Dieses hier!", "Die Farbe ist schön.", "Es ist bunt und fröhlich.", "Welche Jacke gefällt dir am besten?", "Diese hier!", "Die Jeansjacke ist cool.", "Die Regenjacke ist sportlich.", "Die Jacke ist warm.", "Welche Socken gefallen dir am besten?", "Die Streifen sind witzig.", "Sie sind warm.", "Sie sind sehr bunt!", "Der Mantel gefällt mir.", "Die Schuhe gefallen mir nicht.", "Gefällt dir das T-Shirt?", "Die Socken gefallen mir sehr!", "Welche Mütze gefällt dir?", "Welche Hüte gefallen dir?", "Das Hemd und die Kappe gefallen mir.", "Die Jeansjacke gefällt mir am besten.", "der Hut", "der Mantel", "das T-Shirt", "das Hemd", "die Jacke", "die Mütze", "die Kappe", "die Socken", "die Schuhe"];
+  var idx = {}; S.forEach(function(s, i){ idx[s] = i; });
+  var a = new Audio(), turn = 0, token = 0;
+  function split(t){
+    return (t.replace(/\s+/g, " ").trim().match(/[^.!?]+(?:[.!?]+|$)/g) || [])
+      .map(function(s){ return s.trim(); }).filter(Boolean);
+  }
+  function stop(){ token++; a.pause(); }
+  function play(text, fallback){
+    var parts = split(text), ids = parts.map(function(p){ return idx[p]; });
+    if (!parts.length || ids.some(function(i){ return i === undefined; })) return false;
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    var my = ++token, v = (turn++ % VOICES) + 1, k = 0;
+    function next(){
+      if (my !== token || k >= ids.length) return;
+      a.src = BASE + v + "/" + ids[k++] + ".m4a";
+      var p = a.play(); if (p && p.catch) p.catch(function(){});
+    }
+    a.onended = function(){ if (my === token) next(); };
+    a.onerror = function(){ if (my === token){ token++; if (fallback) fallback(text); } };
+    next();
+    return true;
+  }
+  function has(text){ var ps = split(text); return ps.length > 0 && ps.every(function(s){ return s in idx; }); }
+  return { play: play, stop: stop, has: has };
+})();
+</script>
+<script>
 /* Teil 1 · Wetter */
 
 (function(){
@@ -872,7 +903,12 @@
   }
   if ("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
   function say(text){
+    if (window.DEAudio && DEAudio.play(text, ttsSay)) return;
+    ttsSay(text);
+  }
+  function ttsSay(text){
     if (!("speechSynthesis" in window)) return;
+    if (window.DEAudio) DEAudio.stop();
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text.replace(/−/g,"minus "));
     u.lang = "de-DE"; u.rate = .9; if (deVoice) u.voice = deVoice;
@@ -1207,7 +1243,12 @@
 
   /* --- Vorlesen --- */
   function say(t) {
+    if (window.DEAudio && DEAudio.play(t, ttsSay)) return;
+    ttsSay(t);
+  }
+  function ttsSay(t) {
     if (!("speechSynthesis" in window)) return;
+    if (window.DEAudio) DEAudio.stop();
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; u.rate = .9;
     const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("de"));
