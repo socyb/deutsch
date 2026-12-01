@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wetter und Kleider · 30. November</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ===== Teil 2 · Kleider-Werkstatt ===== */
+
+  :root{
+    --paper:#f6f1e6; --paper-2:#efe8d9; --card:#fffcf6;
+    --ink:#16202c; --ink-soft:#33415a; --muted:#6a7789;
+    --line:#d9cfba; --edge:#16202c; --grid:rgba(22,32,44,.055);
+    --guinda:#c1123f; --cobalt:#1a49c9; --teal:#0f7a70; --amber:#c8860a; --plum:#7c3f6d;
+    --tint-red:#fbe3e7; --tint-blue:#e4ecff; --tint-teal:#dcf1ec; --tint-amber:#fbeed2; --tint-plum:#f4e7f1;
+    --shadow:6px 6px 0 var(--edge); --shadow-sm:4px 4px 0 var(--edge); --shadow-xs:3px 3px 0 var(--edge);
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --radius:14px; --radius-sm:10px;
+    /* Genus-Farben wie im Buch */
+    --g-der:var(--cobalt); --g-das:var(--teal); --g-die:var(--guinda); --g-pl:var(--amber);
+  }
+  html[data-theme="dark"]{
+    --paper:#0e1620; --paper-2:#131e2a; --card:#17232f;
+    --ink:#eef3f9; --ink-soft:#c6d3e2; --muted:#8ea0b6;
+    --line:#31435a; --edge:#050b12; --grid:rgba(255,255,255,.045);
+    --guinda:#ff5573; --cobalt:#83a8ff; --teal:#4fd0bf; --amber:#f2c257; --plum:#d68fc4;
+    --tint-red:#341a23; --tint-blue:#17233f; --tint-teal:#0f2c2a; --tint-amber:#332711; --tint-plum:#2d1c2b;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{
+    margin:0;font-family:var(--sans);color:var(--ink);background-color:var(--paper);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:48px 48px;line-height:1.5;
+  }
+  img{max-width:100%;display:block}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+
+  .kw{max-width:1100px;margin:0 auto;padding:0 16px 5rem}
+
+  /* barra superior */
+  .kw-top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);
+    backdrop-filter:blur(6px);border-bottom:2px solid var(--edge)}
+  .kw-top-in{max-width:1100px;margin:0 auto;padding:.55rem 16px;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+  .kw-brand{font-family:var(--display);font-weight:900;font-size:1.1rem;margin-right:auto}
+  .kw-brand em{color:var(--guinda);font-style:italic;font-weight:600}
+  .kw-nav{display:flex;gap:.3rem;flex-wrap:wrap}
+  .kw-nav a{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);
+    text-decoration:none;padding:.3rem .55rem;border:1.5px solid transparent;border-radius:8px}
+  .kw-nav a:hover{border-color:var(--edge);background:var(--card)}
+  .kw-iconbtn{border:2px solid var(--edge);background:var(--card);border-radius:10px;width:38px;height:38px;cursor:pointer;
+    box-shadow:var(--shadow-xs);display:grid;place-items:center;font-size:1rem}
+  .kw-iconbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)}
+
+  /* hero */
+  .kw-hero{padding:2.6rem 0 1.4rem;display:grid;grid-template-columns:1.25fr 1fr;gap:2rem;align-items:center}
+  .kicker{font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--guinda);margin:0 0 .6rem}
+  h1{font-family:var(--display);font-weight:900;font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.02;margin:0 0 .4em;letter-spacing:-.01em}
+  h1 em,h2 em{font-style:italic;font-weight:600;color:var(--guinda)}
+  h2{font-family:var(--display);font-weight:900;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.08;margin:0 0 .45em}
+  h3{font-family:var(--display);font-weight:600;font-size:1.25rem;line-height:1.15;margin:0 0 .4em}
+  .kw-lead{font-size:1.15rem;color:var(--ink-soft);max-width:34em;margin:0}
+  .kw-dialog{background:var(--card);border:2px solid var(--edge);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1rem 1.3rem}
+  .kw-dialog p{margin:.35rem 0;font-size:1.08rem;display:flex;gap:.55rem;align-items:baseline}
+  .kw-dialog .who{flex:none;width:.85rem;height:.85rem;border:3px solid var(--cobalt);border-radius:50%;transform:translateY(.1rem)}
+  .kw-dialog .who.b{border-radius:2px;border-color:var(--teal)}
+  .kw-collage{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:1rem}
+  .kw-collage img{aspect-ratio:1;object-fit:contain;background:#fff;border:2px solid var(--edge);border-radius:var(--radius-sm)}
+
+  section.kw-sec{margin-top:3.2rem;scroll-margin-top:70px}
+  .kw-sec>p.kw-task{color:var(--ink-soft);font-size:1.05rem;max-width:46em;margin:-.2rem 0 1.2rem}
+  .es{font-size:.92em;color:var(--muted)}
+
+  /* Regeln */
+  .kw-rules{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+  .kw-rule{background:var(--card);border:2px solid var(--edge);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1.1rem 1.2rem}
+  .kw-rule .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .kw-rule p{margin:.45rem 0}
+  .kw-rule .ex{font-size:1.08rem;background:var(--paper-2);border-radius:8px;padding:.45rem .7rem;margin:.4rem 0}
+  .kw-rule .ex small{display:block;color:var(--muted);font-size:.85rem}
+
+  .tablebox{overflow-x:auto;margin-top:.6rem;border:2px solid var(--edge);border-radius:var(--radius);box-shadow:var(--shadow-sm);background:var(--card)}
+  .dtable{border-collapse:collapse;width:100%;min-width:560px;font-size:1.05rem}
+  .dtable caption{caption-side:top;text-align:left;padding:.7rem 1rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .dtable th,.dtable td{padding:.55rem .8rem;border-top:1.5px solid var(--line);text-align:left}
+  .dtable thead th{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  .dtable tr.akk td,.dtable tr.akk th{border-top:2px solid var(--edge);background:var(--tint-blue)}
+  .dot{display:inline-block;width:.62rem;height:.62rem;transform:rotate(45deg);margin-right:.5rem}
+  .g-der .dot{background:var(--g-der)} .g-das .dot{background:var(--g-das)} .g-die .dot{background:var(--g-die)} .g-pl .dot{background:var(--g-pl)}
+  b.e{color:var(--guinda);font-weight:700}
+  .tnote{margin:.9rem 0 0;padding:.75rem 1rem;border-left:5px solid var(--guinda);background:var(--tint-red);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+
+  /* Ausstellung */
+  .kw-groups{display:grid;gap:1.6rem}
+  .kw-group{background:var(--card);border:2px solid var(--edge);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1rem 1.2rem}
+  .kw-group-h{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.8rem}
+  .kw-art{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;padding:.15rem .5rem;border-radius:6px;color:#fff}
+  .g-der .kw-art{background:var(--g-der)} .g-das .kw-art{background:var(--g-das)} .g-die .kw-art{background:var(--g-die)} .g-pl .kw-art{background:var(--g-pl)}
+  html[data-theme="dark"] .kw-art{color:#0e1620}
+  .kw-q{font-size:1.2rem;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.2rem 0 .9rem}
+  .kw-q .stem{font-weight:700}
+  .chips{display:inline-flex;gap:.3rem;flex-wrap:wrap}
+  .chip{border:2px solid var(--edge);background:var(--paper);border-radius:999px;padding:.12rem .65rem;cursor:pointer;font-family:var(--mono);font-size:.92rem;box-shadow:2px 2px 0 var(--edge)}
+  .chip:hover{background:var(--tint-amber)}
+  .chip.ok{background:var(--tint-teal);border-color:var(--teal);color:var(--teal);box-shadow:none}
+  .chip.no{background:var(--tint-red);animation:shake .35s}
+  .chip[disabled]{cursor:default}
+  @keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+  .filled{color:var(--guinda);font-weight:700}
+  .kw-hint{font-size:.95rem;color:var(--guinda);min-height:1.3em;margin:-.4rem 0 .6rem}
+  .kw-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+  .kw-pic{border:2px solid var(--edge);border-radius:var(--radius-sm);background:#fff;padding:0;cursor:pointer;overflow:hidden;
+    display:grid;grid-template-rows:auto auto;text-align:left;box-shadow:var(--shadow-xs);transition:transform .15s}
+  .kw-pic:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--edge)}
+  .kw-pic img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}
+  .kw-pic span{display:block;padding:.4rem .6rem;background:var(--card);border-top:2px solid var(--edge);font-size:.92rem}
+  .kw-pic.chosen{outline:4px solid var(--guinda);outline-offset:2px}
+  .kw-pics.locked .kw-pic{cursor:not-allowed;filter:grayscale(.6);opacity:.65}
+  .kw-pics.locked .kw-pic:hover{transform:none;box-shadow:var(--shadow-xs)}
+  .kw-answer{margin-top:1rem;background:var(--paper-2);border:2px dashed var(--line);border-radius:var(--radius-sm);padding:.8rem 1rem;display:none}
+  .kw-answer.show{display:block}
+  .kw-answer p{margin:.3rem 0;font-size:1.1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+
+  /* Lückenübungen */
+  .kw-list{display:grid;gap:.8rem}
+  .kw-item{display:grid;grid-template-columns:96px 1fr;gap:1rem;align-items:center;background:var(--card);border:2px solid var(--edge);border-radius:var(--radius-sm);padding:.6rem .8rem;box-shadow:var(--shadow-xs)}
+  .kw-item img{width:96px;height:80px;object-fit:contain;background:#fff;border-radius:6px;border:1.5px solid var(--line)}
+  .kw-item .lines p{margin:.15rem 0;font-size:1.1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem}
+  .kw-item .n{font-family:var(--mono);color:var(--muted);font-size:.8rem;min-width:1.6rem}
+  input.end{font:inherit;font-weight:700;width:3.2em;border:none;border-bottom:3px solid var(--amber);background:var(--tint-amber);
+    color:var(--ink);padding:.05em .3em;border-radius:6px 6px 0 0;text-align:center}
+  input.end.ok{border-color:var(--teal);background:var(--tint-teal)}
+  input.end.no{border-color:var(--guinda);background:var(--tint-red)}
+  .sol{display:none;color:var(--teal);font-weight:700;font-size:.92rem}
+  .sol.show{display:inline}
+  .kw-btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem;align-items:center}
+  .btn{border:2px solid var(--edge);background:var(--card);border-radius:10px;padding:.45rem 1rem;cursor:pointer;box-shadow:var(--shadow-xs);font-weight:500}
+  .btn.primary{background:var(--guinda);color:#fff}
+  html[data-theme="dark"] .btn.primary{color:#0e1620}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)}
+  .fb{font-weight:700;font-family:var(--mono);font-size:.9rem}
+  .fb.good{color:var(--teal)} .fb.mid{color:var(--amber)}
+  .say{border:none;background:none;cursor:pointer;font-size:1rem;padding:0 .15rem;opacity:.7}
+  .say:hover{opacity:1}
+
+  /* gefällt / gefallen */
+  .kw-gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.8rem}
+  .kw-gg .card{background:var(--card);border:2px solid var(--edge);border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow-xs)}
+  .kw-gg img{width:100%;height:130px;object-fit:contain;background:#fff;border-bottom:2px solid var(--edge)}
+  .kw-gg .txt{padding:.6rem .8rem}
+  .kw-gg .txt p{margin:0 0 .5rem;font-size:1.08rem}
+  .gap{display:inline-block;min-width:4.6em;border-bottom:2px solid var(--ink-soft);text-align:center}
+
+  /* Sprechen */
+  .kw-talk{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:start}
+  .kw-pair{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+  .kw-pair figure{margin:0;border:2px solid var(--edge);border-radius:var(--radius-sm);background:#fff;overflow:hidden;box-shadow:var(--shadow-xs)}
+  .kw-pair img{width:100%;aspect-ratio:1;object-fit:contain}
+  .kw-pair figcaption{padding:.35rem .6rem;font-size:.9rem;background:var(--card);border-top:2px solid var(--edge)}
+  .kw-script p{margin:.4rem 0;font-size:1.12rem}
+  .kw-script .blank{color:var(--muted);letter-spacing:.05em}
+  .kw-words{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
+  .kw-words span{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:.1rem .6rem;font-size:.95rem}
+
+  /* Wortschatz */
+  .kw-vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem}
+  .kw-vocab figure{margin:0;background:var(--card);border:2px solid var(--edge);border-radius:var(--radius-sm);overflow:hidden}
+  .kw-vocab img{width:100%;height:110px;object-fit:contain;background:#fff;border-bottom:2px solid var(--edge)}
+  .kw-vocab figcaption{padding:.35rem .55rem;font-size:.95rem}
+  .kw-vocab figcaption b{color:var(--gc)}
+  .g-der{--gc:var(--g-der)} .g-das{--gc:var(--g-das)} .g-die{--gc:var(--g-die)} .g-pl{--gc:var(--g-pl)}
+
+  .kw-credits{margin-top:3.5rem;font-size:.78rem;color:var(--muted);border-top:2px solid var(--line);padding-top:1rem}
+  .kw-credits ul{padding-left:1.1rem;columns:2;column-gap:2rem;margin:.4rem 0}
+  .kw-credits a{color:inherit}
+
+  @media (max-width:760px){
+    .kw-hero,.kw-rules,.kw-talk{grid-template-columns:1fr}
+    .kw-pics{grid-template-columns:1fr 1fr}
+    .kw-item{grid-template-columns:64px 1fr;gap:.6rem}
+    .kw-item img{width:64px;height:60px}
+    .kw-credits ul{columns:1}
+    .kw-nav{display:none}
+  }
+  @media print{
+    .kw-top,.kw-btns,.say{display:none}
+    body{background:#fff}
+    .kw-group,.kw-rule,.kw-item{box-shadow:none;break-inside:avoid}
+    .sol{display:inline}
+  }
+
+/* ===== Teil 1 · Wetter ===== */
+
+  :root{
+    --paper:#f6f1e6; --paper-2:#efe8d9; --card:#fffcf6;
+    --ink:#16202c; --ink-soft:#33415a; --muted:#6a7789;
+    --line:#d9cfba; --edge:#16202c; --grid:rgba(22,32,44,.055);
+    --guinda:#c1123f; --cobalt:#1a49c9; --teal:#0f7a70; --amber:#c8860a; --plum:#7c3f6d;
+    --tint-red:#fbe3e7; --tint-blue:#e4ecff; --tint-teal:#dcf1ec; --tint-amber:#fbeed2; --tint-plum:#f4e7f1;
+    --sky:#4f8fcf; --cloud:#e9eef4; --cloud-dark:#7f93a8; --sun:#f2b705; --rain:#1a49c9; --ice:#ffffff;
+    --shadow:6px 6px 0 var(--edge); --shadow-sm:4px 4px 0 var(--edge); --shadow-xs:3px 3px 0 var(--edge);
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --radius:14px; --radius-sm:10px; --t:.2s ease;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#0e1620; --paper-2:#131e2a; --card:#17232f;
+      --ink:#eef3f9; --ink-soft:#c6d3e2; --muted:#8ea0b6;
+      --line:#31435a; --edge:#050b12; --grid:rgba(255,255,255,.045);
+      --guinda:#ff5573; --cobalt:#83a8ff; --teal:#4fd0bf; --amber:#f2c257; --plum:#d68fc4;
+      --tint-red:#341a23; --tint-blue:#17233f; --tint-teal:#0f2c2a; --tint-amber:#332711; --tint-plum:#2d1c2b;
+      --sky:#1d3c5e; --cloud:#cfd9e4; --cloud-dark:#7f93a8; --rain:#83a8ff;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0e1620; --paper-2:#131e2a; --card:#17232f;
+    --ink:#eef3f9; --ink-soft:#c6d3e2; --muted:#8ea0b6;
+    --line:#31435a; --edge:#050b12; --grid:rgba(255,255,255,.045);
+    --guinda:#ff5573; --cobalt:#83a8ff; --teal:#4fd0bf; --amber:#f2c257; --plum:#d68fc4;
+    --tint-red:#341a23; --tint-blue:#17233f; --tint-teal:#0f2c2a; --tint-amber:#332711; --tint-plum:#2d1c2b;
+    --sky:#1d3c5e; --cloud:#cfd9e4; --cloud-dark:#7f93a8; --rain:#83a8ff;
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+  body{
+    margin:0;font-family:var(--sans);color:var(--ink);background-color:var(--paper);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:48px 48px;line-height:1.5;
+  }
+
+  /* ---------- barra ---------- */
+  .wx-bar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--edge);
+    display:flex;align-items:center;gap:1rem;padding:.55rem clamp(1rem,3vw,2rem);flex-wrap:wrap}
+  .wx-bar .brand{font-family:var(--display);font-weight:900;font-size:1.15rem}
+  .wx-bar .brand em{color:var(--guinda);font-style:italic;font-weight:600}
+  .wx-bar nav{display:flex;gap:.2rem;flex-wrap:wrap;margin-left:auto}
+  .wx-bar nav a{font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;
+    color:var(--ink-soft);text-decoration:none;padding:.3rem .55rem;border-radius:8px}
+  .wx-bar nav a:hover{background:var(--tint-blue);color:var(--ink)}
+  @media (max-width:640px){.wx-bar nav{display:none}.wx-bar .icon-btn{margin-left:auto}}
+  .icon-btn{width:38px;height:38px;border-radius:10px;border:2px solid var(--edge);background:var(--card);color:var(--ink);
+    display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-xs);font-size:1.05rem}
+  .icon-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)}
+
+  /* ---------- todo el ejercicio vive en .wx ---------- */
+  .wx{max-width:1120px;margin:0 auto;padding:clamp(1.6rem,4vw,3rem) 16px 5rem}
+  .wx .kicker{font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--guinda);margin:0 0 .5rem}
+  .wx h1{font-family:var(--display);font-weight:900;font-size:clamp(2.3rem,7vw,4.4rem);line-height:1.02;margin:0 0 .3em;letter-spacing:-.01em}
+  .wx h1 em,.wx h2 em{font-style:italic;font-weight:600;color:var(--guinda)}
+  .wx h2{font-family:var(--display);font-weight:900;font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.1;margin:0 0 .4em}
+  .wx h3{font-family:var(--display);font-weight:600;font-size:1.25rem;margin:0 0 .3em}
+  .wx .lead{font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--ink-soft);max-width:44em;margin:0}
+  .wx section{margin-top:clamp(2.6rem,6vw,4rem)}
+  .wx .es{color:var(--muted);font-size:.95rem}
+  .wx b.v{color:var(--cobalt)} .wx b.a{color:var(--teal)} .wx b.z{color:var(--plum)}
+  .wx .hero{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
+  .wx .hero-art{width:min(220px,40vw)}
+  @media (max-width:640px){.wx .hero{grid-template-columns:1fr}.wx .hero-art{display:none}}
+
+  .wx .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:1.6rem}
+  .wx .board a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--edge);
+    border-radius:var(--radius-sm);padding:.7rem .9rem;box-shadow:var(--shadow-xs);transition:transform var(--t)}
+  .wx .board a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--edge)}
+  .wx .board .n{font-family:var(--mono);font-size:.75rem;color:var(--guinda);letter-spacing:.1em}
+  .wx .board strong{display:block;font-family:var(--display);font-size:1.1rem}
+
+  /* ---------- Bildlexikon ---------- */
+  .wx .lex{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem;margin-top:1.2rem}
+  .wx .lex-card{background:var(--card);border:2px solid var(--edge);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column}
+  .wx .lex-pic{background:var(--sky);border-bottom:2px solid var(--edge);display:grid;place-items:center;padding:.6rem;height:118px;position:relative}
+  .wx .lex-pic svg{height:100px;width:auto}
+  .wx .lex-noun{position:absolute;left:.55rem;top:.5rem;font-family:var(--mono);font-size:.74rem;background:var(--card);color:var(--ink);
+    border:1.5px solid var(--edge);border-radius:6px;padding:.05rem .4rem}
+  .wx .lex-body{padding:.75rem .9rem .9rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+  .wx .lex-say{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+  .wx .lex-say strong{font-family:var(--display);font-size:1.35rem;line-height:1.15}
+  .wx .lex-ex{margin:0;font-size:.98rem;color:var(--ink-soft)}
+  .wx .lex-ex i{color:var(--muted);font-style:normal;font-size:.88rem;display:block}
+  .wx .spk{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);background:var(--tint-amber);cursor:pointer;
+    display:grid;place-items:center;font-size:.95rem;color:var(--ink)}
+  .wx .spk:hover{background:var(--amber);color:#fff}
+
+  /* ---------- gramática ---------- */
+  .wx .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1.2rem}
+  .wx .rule{background:var(--card);border:2px solid var(--edge);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1rem 1.1rem}
+  .wx .rule .formula{font-family:var(--mono);font-size:.95rem;padding:.45rem .6rem;border-radius:8px;margin:.2rem 0 .7rem;display:inline-block;border:1.5px solid var(--edge)}
+  .wx .rule.r1 .formula{background:var(--tint-blue)} .wx .rule.r2 .formula{background:var(--tint-teal)} .wx .rule.r3 .formula{background:var(--tint-plum)}
+  .wx .rule ul{margin:0;padding-left:1.1rem} .wx .rule li{margin:.15rem 0}
+  .wx .rule .arrow{color:var(--muted)}
+  .wx .note{background:var(--tint-amber);border:2px solid var(--edge);border-left-width:8px;border-radius:var(--radius-sm);padding:.8rem 1rem;margin-top:1rem}
+  .wx .note p{margin:.2rem 0}
+  .wx .pos2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1rem}
+  .wx .satz{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;margin:.35rem 0}
+  .wx .satz span{border:1.5px solid var(--edge);border-radius:7px;padding:.1rem .5rem;background:var(--card)}
+  .wx .satz span.verb{background:var(--cobalt);color:#fff;border-color:var(--edge)}
+  .wx .satz span.es-word{background:var(--tint-red)}
+
+  /* ---------- termómetro interactivo ---------- */
+  .wx .temp-wrap{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center;background:var(--card);border:2px solid var(--edge);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem 1.4rem;margin-top:1.2rem}
+  .wx .temp-wrap svg{width:90px;height:220px}
+  .wx .temp-read{font-family:var(--display);font-weight:900;font-size:clamp(1.6rem,4.5vw,2.6rem);line-height:1.1}
+  .wx .temp-read .adj{color:var(--guinda);font-style:italic;font-weight:600;display:block}
+  .wx input[type=range]{width:100%;margin:1rem 0 .3rem;accent-color:var(--guinda);height:28px}
+  .wx .scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+  @media (max-width:560px){.wx .temp-wrap{grid-template-columns:1fr;justify-items:center;text-align:center}.wx .temp-wrap svg{height:170px}}
+
+  /* ---------- ejercicios ---------- */
+  .wx .ex{background:var(--card);border:2px solid var(--edge);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(1rem,3vw,1.6rem);margin-top:1.2rem}
+  .wx .ex .task{color:var(--ink-soft);margin:.1rem 0 1rem}
+  .wx .num{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--guinda)}
+  .wx .row{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;padding:.5rem 0;border-bottom:1px dashed var(--line);font-size:1.1rem}
+  .wx .row:last-of-type{border-bottom:none}
+  .wx .row .n{font-family:var(--mono);color:var(--guinda);min-width:1.6em}
+  .wx .row .noun{min-width:8.5em;font-weight:500}
+  .wx input.fill{font:inherit;font-size:1.05rem;color:var(--ink);background:var(--paper-2);border:none;border-bottom:2px solid var(--ink-soft);
+    border-radius:6px 6px 0 0;padding:.25em .5em;min-width:0;flex:1 1 13em;max-width:22em;outline:none}
+  .wx input.fill.short{flex:0 1 7em;max-width:8em;text-align:center}
+  .wx input.fill:focus{background:var(--tint-blue);border-color:var(--cobalt)}
+  .wx input.fill.ok{background:var(--tint-teal);border-color:var(--teal)}
+  .wx input.fill.bad{background:var(--tint-red);border-color:var(--guinda)}
+  .wx input.fill[readonly]{color:var(--cobalt);font-style:italic}
+  .wx .sol{display:none;color:var(--teal);font-weight:700;font-size:.98rem}
+  .wx .sol.show{display:inline}
+  .wx .btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+  .wx .btn{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--edge);border-radius:10px;padding:.5rem 1rem;background:var(--card);color:var(--ink);box-shadow:var(--shadow-xs)}
+  .wx .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)}
+  .wx .btn.primary{background:var(--guinda);color:#fff}
+  .wx .btn.blue{background:var(--cobalt);color:#fff}
+  .wx .fb{font-weight:700;min-height:1.3em;margin:0}
+  .wx .fb.good{color:var(--teal)} .wx .fb.mid{color:var(--amber)}
+  .wx button:focus-visible,.wx a:focus-visible,.wx input:focus-visible,.icon-btn:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+
+  .wx .book{display:grid;grid-template-columns:1fr minmax(220px,300px);gap:1.4rem}
+  .wx .bubble{background:var(--tint-blue);border:2px solid var(--edge);border-radius:var(--radius-sm);padding:.8rem 1rem;position:relative;align-self:start}
+  .wx .bubble .num{color:var(--cobalt)}
+  .wx .bubble p{margin:.4rem 0 0}
+  .wx .bubble blockquote{margin:.7rem 0 0;padding:.6rem .8rem;background:var(--card);border:1.5px solid var(--edge);border-radius:8px;font-size:1.02rem}
+  @media (max-width:760px){.wx .book{grid-template-columns:1fr}}
+
+  /* quiz */
+  .wx .quiz{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:1.4rem;align-items:center}
+  .wx .quiz-pic{background:var(--sky);border:2px solid var(--edge);border-radius:var(--radius);display:grid;place-items:center;aspect-ratio:1;box-shadow:var(--shadow-sm)}
+  .wx .quiz-pic svg{width:78%;height:78%}
+  .wx .opts{display:grid;gap:.6rem}
+  .wx .opt{font:inherit;font-size:1.12rem;text-align:left;cursor:pointer;border:2px solid var(--edge);border-radius:10px;padding:.6rem .9rem;background:var(--card);color:var(--ink);box-shadow:var(--shadow-xs)}
+  .wx .opt:hover:not(:disabled){background:var(--tint-blue)}
+  .wx .opt.right{background:var(--teal);color:#fff}
+  .wx .opt.wrong{background:var(--tint-red);text-decoration:line-through}
+  .wx .opt:disabled{cursor:default}
+  .wx .meter{display:flex;gap:4px;margin-bottom:.8rem}
+  .wx .meter i{flex:1;height:8px;border-radius:4px;background:var(--line);border:1px solid var(--edge)}
+  .wx .meter i.ok{background:var(--teal)} .wx .meter i.ko{background:var(--guinda)} .wx .meter i.now{background:var(--amber)}
+  @media (max-width:640px){.wx .quiz{grid-template-columns:1fr}.wx .quiz-pic{max-width:220px;margin:0 auto;width:100%}}
+
+  /* wetter-app */
+  .wx .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1rem}
+  .wx .app{background:var(--sky);color:#fff;border:2px solid var(--edge);border-radius:18px;box-shadow:var(--shadow-sm);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.4rem}
+  .wx .app .city{font-family:var(--display);font-weight:900;font-size:1.45rem;line-height:1.1}
+  .wx .app .top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+  .wx .app .deg{font-family:var(--display);font-size:2.4rem;font-weight:400;line-height:1}
+  .wx .app svg{width:76px;height:76px}
+  .wx .app .muster{display:none;background:var(--card);color:var(--ink);border:1.5px solid var(--edge);border-radius:10px;padding:.55rem .7rem;font-size:1rem}
+  .wx .app.open .muster{display:block}
+  .wx .app .row-btn{display:flex;gap:.5rem;margin-top:auto}
+  .wx .app .btn{padding:.35rem .7rem;font-size:.92rem}
+  .wx .you{margin-top:1.4rem;background:var(--tint-plum);border:2px solid var(--edge);border-radius:var(--radius);padding:1rem 1.2rem}
+  .wx .you ul{margin:.4rem 0 0;padding-left:1.2rem} .wx .you li{margin:.25rem 0}
+
+  .wx footer{margin-top:3rem;color:var(--muted);font-size:.9rem;text-align:center}
+
+  @media print{
+    .wx-bar,.wx .btns,.wx .spk,.wx .board{display:none!important}
+    body{background:#fff}
+    .wx .ex,.wx .lex-card,.wx .rule{box-shadow:none;break-inside:avoid}
+  }
+
+
+  /* ---------- página de la sesión ---------- */
+  .tg-bar{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:2px solid var(--edge)}
+  .tg-bar-in{max-width:1120px;margin:0 auto;padding:.55rem 16px;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+  .tg-brand{font-family:var(--display);font-weight:900;font-size:1.1rem;margin-right:auto;text-decoration:none;color:var(--ink)}
+  .tg-brand em{color:var(--guinda);font-style:italic;font-weight:600}
+  .tg-nav{display:flex;gap:.4rem;flex-wrap:wrap}
+  .tg-nav a{font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;
+    padding:.3rem .6rem;border:2px solid var(--edge);border-radius:8px;background:var(--card);box-shadow:var(--shadow-xs)}
+  .tg-nav a .n{color:var(--guinda);margin-right:.3rem}
+  .tg-nav a:hover{background:var(--tint-blue)}
+  .tg-nav a.on{background:var(--ink);color:var(--paper)}
+  .tg-nav a.on .n{color:var(--paper)}
+  .tg-ix{max-width:1120px;margin:0 auto;padding:clamp(1.8rem,4vw,3rem) 16px 1rem}
+  .tg-ix .kicker{font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--guinda);margin:0 0 .5rem}
+  .tg-ix h1{font-family:var(--display);font-weight:900;font-size:clamp(2.3rem,7vw,4.4rem);line-height:1.02;margin:0 0 .3em;letter-spacing:-.01em}
+  .tg-ix h1 em{font-style:italic;font-weight:600;color:var(--guinda)}
+  .tg-ix .lead{font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--ink-soft);max-width:44em;margin:0}
+  .tg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;margin-top:1.6rem}
+  .tg-card{background:var(--card);border:2px solid var(--edge);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1rem 1.3rem;display:flex;flex-direction:column;gap:.5rem}
+  .tg-card .big{font-family:var(--display);font-weight:900;font-size:3rem;line-height:1;color:var(--guinda)}
+  .tg-card h2{font-family:var(--display);font-weight:900;font-size:1.6rem;line-height:1.1;margin:0}
+  .tg-card h2 a{color:var(--ink);text-decoration:none}
+  .tg-card h2 a:hover{text-decoration:underline;text-decoration-color:var(--guinda)}
+  .tg-card p{margin:0;color:var(--ink-soft)}
+  .tg-card ol{margin:.2rem 0 0;padding:0;list-style:none;display:grid;gap:.25rem}
+  .tg-card ol a{display:flex;gap:.5rem;align-items:baseline;color:var(--ink);text-decoration:none;padding:.2rem .3rem;border-radius:6px}
+  .tg-card ol a:hover{background:var(--tint-blue)}
+  .tg-card ol .n{font-family:var(--mono);font-size:.75rem;color:var(--guinda);min-width:1.6rem}
+  .tg-card .go{margin-top:auto;align-self:flex-start;font-weight:700;text-decoration:none;color:#fff;background:var(--guinda);border:2px solid var(--edge);
+    border-radius:10px;padding:.45rem 1rem;box-shadow:var(--shadow-xs)}
+  .tg-split{max-width:1120px;margin:3.5rem auto 0;padding:0 16px}
+  .tg-split div{display:flex;align-items:center;gap:1rem;border-top:3px solid var(--edge);padding-top:.8rem;flex-wrap:wrap}
+  .tg-split .big{font-family:var(--display);font-weight:900;font-size:2.4rem;color:var(--guinda);line-height:1}
+  .tg-split .t{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;color:var(--ink-soft)}
+  .tg-split a{margin-left:auto;font-family:var(--mono);font-size:.76rem;color:var(--ink-soft)}
+  #teil-wetter,#teil-kleider{scroll-margin-top:60px}
+  .wx-bar,.kw-top{display:none}
+  @media (max-width:560px){.tg-brand{font-size:1rem}.tg-nav a{font-size:.7rem;padding:.25rem .45rem}}
+  @media print{.tg-bar{display:none}.tg-split{break-before:page}}
+
+</style>
+</head>
+<body>
+
+<header class="tg-bar">
+  <div class="tg-bar-in">
+    <a class="tg-brand" href="#index">30. <em>November</em></a>
+    <nav class="tg-nav" aria-label="Index">
+      <a href="#teil-wetter" data-part="teil-wetter"><span class="n">1</span>Wetter</a>
+      <a href="#teil-kleider" data-part="teil-kleider"><span class="n">2</span>Kleider</a>
+    </nav>
+    <button class="kw-iconbtn" id="kwTheme" aria-label="Hell / dunkel umschalten">◐</button>
+    <button class="kw-iconbtn" onclick="window.print()" aria-label="Drucken">⎙</button>
+  </div>
+</header>
+
+<section class="tg-ix" id="index">
+  <p class="kicker">Deutsch A1/A2 · 30. November</p>
+  <h1>Wetter <em>und</em> Kleider</h1>
+  <p class="lead">Heute: Wie ist das Wetter? — und was ziehst du an? Wähle einen Teil.</p>
+  <div class="tg-cards">
+    <article class="tg-card">
+      <span class="big">1</span>
+      <h2><a href="#teil-wetter">Wie ist das Wetter?</a></h2>
+      <p>Es regnet · Es ist sonnig · Es sind 25 Grad.</p>
+      <ol>
+        <li><a href="#wx-woerter"><span class="n">01</span>Bildlexikon</a></li>
+        <li><a href="#wx-grammatik"><span class="n">02</span>So geht's: es · ist · sind</a></li>
+        <li><a href="#wx-grad"><span class="n">03</span>Wie viel Grad?</a></li>
+        <li><a href="#wx-ueben"><span class="n">04</span>Üben</a></li>
+        <li><a href="#wx-app"><span class="n">05</span>Wetter-App · Sprechen</a></li>
+      </ol>
+      <a class="go" href="#teil-wetter">Los →</a>
+    </article>
+    <article class="tg-card">
+      <span class="big">2</span>
+      <h2><a href="#teil-kleider">Welcher Hut? Dieser hier!</a></h2>
+      <p>Kleider-Werkstatt · welch- und dies- (Kursbuch S. 140).</p>
+      <ol>
+        <li><a href="#regeln"><span class="n">01</span>Regeln</a></li>
+        <li><a href="#ausstellung"><span class="n">02</span>Ausstellung</a></li>
+        <li><a href="#luecken"><span class="n">03</span>Übung</a></li>
+        <li><a href="#gefallen"><span class="n">04</span>gefällt / gefallen</a></li>
+        <li><a href="#sprechen"><span class="n">05</span>Sprechen</a></li>
+        <li><a href="#woerter"><span class="n">06</span>Wörter</a></li>
+      </ol>
+      <a class="go" href="#teil-kleider">Los →</a>
+    </article>
+  </div>
+</section>
+
+
+<div class="tg-split"><div><span class="big">1</span><span class="t">Teil 1 · Das Wetter</span><a href="#index">↑ Index</a></div></div>
+
+<div class="wx" id="teil-wetter">
+
+  <div class="hero">
+    <div>
+      <p class="kicker">Deutsch A1/A2 · Wortschatz</p>
+      <h1>Wie ist <em>das Wetter?</em></h1>
+      <p class="lead">Regen, Sonne, Schnee … und wie viel Grad? Hier lernst du die Wetter-Ausdrücke mit Beispielen, hörst sie und übst sie.</p>
+      <p class="es">Toca 🔊 para escuchar cada frase.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true" data-icon="gewitter"></div>
+  </div>
+
+  <div class="board">
+    <a href="#wx-woerter"><span class="n">01</span><strong>Bildlexikon</strong>16 Ausdrücke</a>
+    <a href="#wx-grammatik"><span class="n">02</span><strong>So geht's</strong>es · ist · sind</a>
+    <a href="#wx-grad"><span class="n">03</span><strong>Wie viel Grad?</strong>Thermometer</a>
+    <a href="#wx-ueben"><span class="n">04</span><strong>Üben</strong>drei Übungen</a>
+    <a href="#wx-app"><span class="n">05</span><strong>Wetter-App</strong>Sprechen</a>
+  </div>
+
+  <!-- 01 -->
+  <section id="wx-woerter">
+    <p class="kicker">01 · Bildlexikon</p>
+    <h2>Das Wetter: <em>Nomen und Ausdruck</em></h2>
+    <p class="lead">Links oben steht das Nomen, groß der Satz, den du sagst. Darunter: ein Beispiel.</p>
+    <div class="lex" id="wx-lex"></div>
+
+    <h3 style="margin-top:2rem">Die Temperatur</h3>
+    <div class="lex" id="wx-lex-temp"></div>
+  </section>
+
+  <!-- 02 -->
+  <section id="wx-grammatik">
+    <p class="kicker">02 · So geht's</p>
+    <h2>Immer mit <em>es</em></h2>
+    <p class="lead">Beim Wetter ist das Subjekt immer <b>es</b>. Auf Spanisch sagst du nur «llueve»; auf Deutsch brauchst du ein Subjekt: <b>Es</b> regnet.</p>
+
+    <div class="rules">
+      <div class="rule r1">
+        <h3>Es + Verb</h3>
+        <span class="formula">Es + <b class="v">Verb</b>.</span>
+        <ul>
+          <li>der Regen <span class="arrow">→</span> Es <b class="v">regnet</b>.</li>
+          <li>der Schnee <span class="arrow">→</span> Es <b class="v">schneit</b>.</li>
+          <li>der Hagel <span class="arrow">→</span> Es <b class="v">hagelt</b>.</li>
+          <li>das Gewitter <span class="arrow">→</span> Es <b class="v">donnert</b> und <b class="v">blitzt</b>.</li>
+        </ul>
+        <p class="es">Verbo en 3.ª persona singular: regn<b>en</b> → regn<b>et</b>.</p>
+      </div>
+      <div class="rule r2">
+        <h3>Es ist + Adjektiv</h3>
+        <span class="formula">Es <b>ist</b> + <b class="a">Adjektiv</b>.</span>
+        <ul>
+          <li>die Sonne <span class="arrow">→</span> Es ist <b class="a">sonnig</b>.</li>
+          <li>der Wind <span class="arrow">→</span> Es ist <b class="a">windig</b>.</li>
+          <li>der Nebel <span class="arrow">→</span> Es ist <b class="a">neblig</b>.</li>
+          <li>die Wolke <span class="arrow">→</span> Es ist <b class="a">bewölkt</b>.</li>
+          <li>Es ist <b class="a">heiß · warm · kühl · kalt</b>.</li>
+        </ul>
+        <p class="es">Muchos adjetivos se hacen con <b>-ig</b>: Sonn<b>ig</b>, wind<b>ig</b>, nebl<b>ig</b>.</p>
+      </div>
+      <div class="rule r3">
+        <h3>Es sind + Zahl + Grad</h3>
+        <span class="formula">Es <b>sind</b> <b class="z">25</b> Grad.</span>
+        <ul>
+          <li>Es <b>sind</b> 31 Grad.</li>
+          <li>Es <b>sind</b> plus 8 Grad.</li>
+          <li>Es <b>sind</b> minus 2 Grad.</li>
+          <li>Es <b>sind</b> null Grad. <span class="es">· pero:</span> Es <b>ist</b> ein Grad.</li>
+        </ul>
+        <p class="es">Ojo: <b>sind</b>, no «ist», porque son varios grados (plural).</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <p><b>Fragen:</b> Wie ist das Wetter? · Wie viel Grad sind es? · Ist es kalt?</p>
+      <p><b>Mehr Gefühl:</b> Es ist <b>sehr</b> warm! · Es ist <b>ziemlich</b> kalt. · Es ist <b>nicht so</b> windig.</p>
+    </div>
+
+    <h3 style="margin-top:1.8rem">Das Verb steht auf Position 2</h3>
+    <p class="es" style="margin:0">Si la frase empieza con otra palabra (Heute, In Manila …), <b>es</b> va después del verbo.</p>
+    <div class="pos2">
+      <div>
+        <div class="satz"><span class="es-word">Es</span><span class="verb">regnet</span><span>heute</span><span>in Manila.</span></div>
+        <div class="satz"><span>Heute</span><span class="verb">regnet</span><span class="es-word">es</span><span>in Manila.</span></div>
+        <div class="satz"><span>In Manila</span><span class="verb">regnet</span><span class="es-word">es</span><span>heute.</span></div>
+      </div>
+      <div>
+        <div class="satz"><span class="es-word">Es</span><span class="verb">ist</span><span>in Berlin</span><span>kalt.</span></div>
+        <div class="satz"><span>In Berlin</span><span class="verb">ist</span><span class="es-word">es</span><span>kalt.</span></div>
+        <div class="satz"><span>Morgen</span><span class="verb">sind</span><span class="es-word">es</span><span>minus 3 Grad.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section id="wx-grad">
+    <p class="kicker">03 · Thermometer</p>
+    <h2>Wie viel <em>Grad</em> sind es?</h2>
+    <p class="lead">Bewege den Regler. Lies den Satz laut — oder höre ihn.</p>
+    <div class="temp-wrap">
+      <svg id="wx-thermo" viewBox="0 0 90 220" aria-hidden="true"></svg>
+      <div>
+        <div class="temp-read" aria-live="polite" id="wx-temp-read"></div>
+        <input type="range" id="wx-temp" min="-15" max="40" value="25" aria-label="Temperatur in Grad">
+        <div class="scale"><span>−15 °C</span><span>0</span><span>+20</span><span>+40 °C</span></div>
+        <div class="btns">
+          <button class="btn blue" id="wx-temp-say">🔊 Hören</button>
+          <button class="btn" id="wx-temp-rand">🎲 Zufall</button>
+        </div>
+        <p class="es">Más o menos: desde 30 °C <i>heiß</i>, desde 18 °C <i>warm</i>, desde 5 °C <i>kühl</i>, abajo de 5 °C <i>kalt</i>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section id="wx-ueben">
+    <p class="kicker">04 · Üben</p>
+    <h2>Jetzt <em>du!</em></h2>
+
+    <!-- Übung A -->
+    <div class="ex" id="wx-exA">
+      <span class="num">Übung A · Buch, Aufgabe 3</span>
+      <div class="book">
+        <div>
+          <h3>Welche Wetter-Ausdrücke passen zu den Nomen?</h3>
+          <p class="task">Schreib den Satz. Nummer 1 ist das Beispiel.</p>
+          <div id="wx-exA-rows"></div>
+          <div class="btns">
+            <button class="btn primary" data-check="A">✓ Prüfen</button>
+            <button class="btn" data-show="A">👁 Lösungen</button>
+            <button class="btn" data-reset="A">↺ Neu</button>
+            <p class="fb" aria-live="polite"></p>
+          </div>
+        </div>
+        <aside class="bubble">
+          <span class="num">+ Schon fertig?</span>
+          <p>Sieh in eine Wetter-App: Wie ist das Wetter in Manila / New York / deiner Heimatstadt / deiner Lieblingsstadt …?</p>
+          <blockquote>In Manila regnet es.<br>Aber es ist sehr warm!<br>Es sind 32 Grad.</blockquote>
+          <p><a href="#wx-app">→ Zur Wetter-App</a></p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Übung B -->
+    <div class="ex" id="wx-exB">
+      <span class="num">Übung B · Was siehst du?</span>
+      <h3>Wähle den richtigen Satz.</h3>
+      <p class="task">Zehn Bilder. Pass auf bei <b>ist</b> und <b>sind</b>!</p>
+      <div class="meter" id="wx-meter"></div>
+      <div class="quiz">
+        <div class="quiz-pic" id="wx-qpic"></div>
+        <div>
+          <div class="opts" id="wx-opts"></div>
+          <div class="btns">
+            <button class="btn blue" id="wx-next" hidden>Weiter →</button>
+            <p class="fb" id="wx-qfb" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Übung C -->
+    <div class="ex" id="wx-exC">
+      <span class="num">Übung C · Lücken</span>
+      <h3>Ergänze: Verb, <i>ist</i> oder <i>sind</i>.</h3>
+      <p class="task">Das Wort in Klammern hilft dir.</p>
+      <div id="wx-exC-rows"></div>
+      <div class="btns">
+        <button class="btn primary" data-check="C">✓ Prüfen</button>
+        <button class="btn" data-show="C">👁 Lösungen</button>
+        <button class="btn" data-reset="C">↺ Neu</button>
+        <p class="fb" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section id="wx-app">
+    <p class="kicker">05 · Schon fertig? Sprechen</p>
+    <h2>Deine <em>Wetter-App</em></h2>
+    <p class="lead">Wie ist das Wetter in …? Sag zwei oder drei Sätze. Dann öffne das Muster und vergleiche.</p>
+    <div class="btns"><button class="btn primary" id="wx-shuffle">🎲 Neue Städte</button></div>
+    <div class="apps" id="wx-apps"></div>
+
+    <div class="you">
+      <h3>Und bei dir?</h3>
+      <ul>
+        <li>Wie ist das Wetter heute in deiner Stadt? Wie viel Grad sind es?</li>
+        <li>Wie ist das Wetter in deiner Lieblingsstadt? Sieh in eine Wetter-App.</li>
+        <li>Welches Wetter magst du? — <i>Ich mag es, wenn es regnet. / Ich mag es nicht, wenn es kalt ist.</i></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<div class="tg-split"><div><span class="big">2</span><span class="t">Teil 2 · Kleider-Werkstatt</span><a href="#index">↑ Index</a></div></div>
+
+<div class="kw" id="teil-kleider">
+
+  <section class="kw-hero">
+    <div>
+      <p class="kicker">Momente A1.2 · Lektion 22 · Kursbuch S. 140, Aufgabe 7</p>
+      <h1>Welcher Hut?<br><em>Dieser hier!</em></h1>
+      <p class="kw-lead">Du siehst viele Kleidungsstücke und wählst eins aus. Mit <b>welch-</b> fragst du, mit <b>dies-</b> zeigst du.
+        <span class="es">Con <i>welch-</i> preguntas «¿cuál?», con <i>dies-</i> señalas «este de aquí».</span></p>
+    </div>
+    <div class="kw-dialog" aria-label="Dialog aus dem Buch">
+      <p><span class="who"></span><span>Welcher Hut gefällt dir am besten? <button class="say" data-say="Welcher Hut gefällt dir am besten?" aria-label="Anhören">🔊</button></span></p>
+      <p><span class="who b"></span><span>Dieser hier ist witzig. Der Spruch gefällt mir! <button class="say" data-say="Dieser hier ist witzig. Der Spruch gefällt mir!" aria-label="Anhören">🔊</button></span></p>
+      <p><span class="who"></span><span>Findest du? Ich finde diesen schöner. Die Farbe ist … <button class="say" data-say="Findest du? Ich finde diesen schöner. Die Farbe ist toll." aria-label="Anhören">🔊</button></span></p>
+      <div class="kw-collage">
+        <img src="assets/30nov26/kleider-assets/hut-filz.jpg" alt="ein brauner Hut">
+        <img src="assets/30nov26/kleider-assets/tshirt-gelb.jpg" alt="ein gelbes T-Shirt mit Spruch">
+        <img src="assets/30nov26/kleider-assets/jacke-jeans.jpg" alt="eine Jeansjacke">
+        <img src="assets/30nov26/kleider-assets/socken-streifen.jpg" alt="gestreifte Socken">
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 · REGELN -->
+  <section class="kw-sec" id="regeln">
+    <p class="kicker">1 · So funktioniert's</p>
+    <h2>Die Endung kommt <em>vom Artikel</em></h2>
+    <p class="kw-task">Schau auf den letzten Buchstaben vom Artikel: <b>de<b class="e">r</b></b> → welche<b class="e">r</b>, diese<b class="e">r</b>.
+      <span class="es">Welch- y dies- copian la última letra del artículo. Si sabes el artículo, ya sabes la terminación.</span></p>
+
+    <div class="tablebox">
+      <table class="dtable">
+        <caption>Welcher? · Dieser? — Kursbuch S. 140</caption>
+        <thead><tr><th></th><th>Artikel</th><th>Frage</th><th>Verb</th><th>Antwort</th></tr></thead>
+        <tbody>
+          <tr class="g-der"><th rowspan="4">Nominativ</th><td><span class="dot"></span>de<b class="e">r</b> Hut</td><td>Welche<b class="e">r</b> Hut</td><td rowspan="3">gefällt dir?</td><td>De<b class="e">r</b> (hier). / Diese<b class="e">r</b>.</td></tr>
+          <tr class="g-das"><td><span class="dot"></span>da<b class="e">s</b> T-Shirt</td><td>Welche<b class="e">s</b> T-Shirt</td><td>Da<b class="e">s</b> (hier). / Diese<b class="e">s</b>.</td></tr>
+          <tr class="g-die"><td><span class="dot"></span>di<b class="e">e</b> Jacke</td><td>Welch<b class="e">e</b> Jacke</td><td>Di<b class="e">e</b> (hier). / Dies<b class="e">e</b>.</td></tr>
+          <tr class="g-pl"><td><span class="dot"></span>di<b class="e">e</b> Socken <span class="es">(Pl.)</span></td><td>Welch<b class="e">e</b> Socken</td><td>gefallen dir?</td><td>Di<b class="e">e</b> (hier). / Dies<b class="e">e</b>.</td></tr>
+          <tr class="akk g-der"><th>Akkusativ</th><td><span class="dot"></span>de<b class="e">n</b> Hut</td><td>Welche<b class="e">n</b> Hut</td><td>findest du schön?</td><td>De<b class="e">n</b> (hier). / Diese<b class="e">n</b>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote">Im Akkusativ ändert sich nur <b>der</b> → <b>den</b>. Deshalb: <b>welchen</b> Hut, <b>diesen</b> Hut. Bei <i>das</i>, <i>die</i> und Plural bleibt alles gleich.
+      <span class="es">En acusativo solo cambia el masculino. Neutro, femenino y plural se quedan igual que en nominativo.</span></p>
+
+    <div class="kw-rules" style="margin-top:1.4rem">
+      <div class="kw-rule">
+        <span class="tag">gefallen = gustar</span>
+        <h3>Das Kleidungsstück ist das Subjekt</h3>
+        <p class="es">Funciona como «gustar» en español: la prenda es el sujeto (nominativo) y la persona va en dativo: <i>mir</i> = me, <i>dir</i> = te.</p>
+        <p class="ex">Welcher Hut gefällt dir?<small>¿Qué sombrero te gusta?</small></p>
+        <p class="ex">Welche Socken gefallen dir?<small>¿Qué calcetines te gustan? — plural: <b>gefallen</b>, como «gustan»</small></p>
+      </div>
+      <div class="kw-rule">
+        <span class="tag">finden + Akkusativ</span>
+        <h3>Du bist das Subjekt</h3>
+        <p class="es">Con <i>finden</i> («parecer, encontrar») el sujeto eres tú; la prenda es el objeto (acusativo). Por eso el masculino cambia a <i>-en</i>.</p>
+        <p class="ex">Welchen Hut findest du schön? — Diesen.<small>¿Qué sombrero te parece bonito? — Este.</small></p>
+        <p class="ex">Ich finde diesen schöner.<small>Este me parece más bonito. — <i>schön → schöner → am schönsten</i></small></p>
+      </div>
+      <div class="kw-rule">
+        <span class="tag">kurze Antwort</span>
+        <h3>Ohne Nomen antworten</h3>
+        <p class="es">No repites la palabra: contestas solo con el artículo (más hablado) o con <i>dies-</i>. Agrega <i>hier</i> para señalar.</p>
+        <p class="ex">Welche Jacke gefällt dir? — Die hier. / Diese.<small>¿Cuál chamarra te gusta? — Esta (de aquí).</small></p>
+      </div>
+      <div class="kw-rule">
+        <span class="tag">am besten</span>
+        <h3>Gut, besser, am besten</h3>
+        <p class="es">Para elegir el favorito entre varios: <i>am besten</i> = más que todos.</p>
+        <p class="ex">Welches T-Shirt gefällt dir am besten?<small>¿Qué playera te gusta más (de todas)?</small></p>
+        <p class="ex">Das T-Shirt gefällt mir gut, aber dieses gefällt mir besser.<small>Esa me gusta, pero esta me gusta más.</small></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · AUSSTELLUNG -->
+  <section class="kw-sec" id="ausstellung">
+    <p class="kicker">2 · Die Ausstellung</p>
+    <h2>Welches Kleidungsstück <em>gefällt dir am besten?</em></h2>
+    <p class="kw-task">Wähle zuerst die richtige Endung für die Frage. Dann klick auf dein Lieblingsstück und antworte.
+      <span class="es">Primero completa la pregunta; luego elige tu favorito y completa la respuesta.</span></p>
+    <div class="kw-groups" id="kwGroups"></div>
+  </section>
+
+  <!-- 3 · LÜCKEN -->
+  <section class="kw-sec" id="luecken">
+    <p class="kicker">3 · Übung</p>
+    <h2>Welch<em>…</em>? Dies<em>…</em>!</h2>
+    <p class="kw-task">Schreib die Endung: <b>-er, -es, -e</b> oder <b>-en</b>. Achtung: <i>gefallen</i> → Nominativ, <i>finden</i> → Akkusativ.
+      <span class="es">Fíjate en el verbo antes de escribir.</span></p>
+    <div class="kw-list" id="kwList"></div>
+    <div class="kw-btns">
+      <button class="btn primary" id="kwCheck">Prüfen</button>
+      <button class="btn" id="kwShow">Lösungen</button>
+      <button class="btn" id="kwReset">Neu</button>
+      <span class="fb" id="kwFb" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <!-- 4 · GEFÄLLT / GEFALLEN -->
+  <section class="kw-sec" id="gefallen">
+    <p class="kicker">4 · gefällt oder gefallen?</p>
+    <h2>Eins oder <em>viele?</em></h2>
+    <p class="kw-task">Ein Ding → <b>gefällt</b>. Zwei oder mehr Dinge → <b>gefallen</b>.
+      <span class="es">Como «me gusta» / «me gustan».</span></p>
+    <div class="kw-gg" id="kwGG"></div>
+    <div class="kw-btns"><span class="fb" id="kwGGFb" aria-live="polite"></span></div>
+  </section>
+
+  <!-- 5 · SPRECHEN -->
+  <section class="kw-sec" id="sprechen">
+    <p class="kicker">5 · Jetzt sprichst du</p>
+    <h2>Findest du? <em>Ich finde diesen schöner.</em></h2>
+    <p class="kw-task">Sprich mit deinem Lehrer über die zwei Kleidungsstücke. Dann klick auf <b>Neue Runde</b>.
+      <span class="es">Usa el diálogo del libro; las palabras de abajo te ayudan a describir.</span></p>
+    <div class="kw-talk">
+      <div class="kw-pair" id="kwPair"></div>
+      <div class="kw-dialog kw-script">
+        <p><b>○</b> <span id="tq"></span></p>
+        <p><b>□</b> <span id="ta"></span></p>
+        <p><b>○</b> <span id="tb"></span></p>
+        <div class="kw-btns">
+          <button class="btn primary" id="kwNext">Neue Runde</button>
+          <button class="btn" id="kwReveal">Lösung</button>
+        </div>
+        <div class="kw-words" aria-label="Hilfswörter">
+          <span>witzig</span><span>schön</span><span>elegant</span><span>sportlich</span><span>bunt</span>
+          <span>gestreift</span><span>gemustert</span><span>warm</span><span>cool</span><span>langweilig</span>
+          <span>altmodisch</span><span>Die Farbe ist …</span><span>Der Spruch ist …</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · WÖRTER -->
+  <section class="kw-sec" id="woerter">
+    <p class="kicker">6 · Wörter</p>
+    <h2>Kleidung <em>mit Artikel</em></h2>
+    <p class="kw-task">Lern das Nomen immer mit dem Artikel — die Farbe hilft dir.
+      <span class="es">Azul = der, verde = das, rojo = die, amarillo = plural.</span></p>
+    <div class="kw-vocab" id="kwVocab"></div>
+  </section>
+
+  <footer class="kw-credits">
+    <b>Bildnachweis</b> · Fotos von Wikimedia Commons
+    <ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Herrenhut_breitkrempig_03_(fcm).jpg" target="_blank" rel="noopener">Hut (Filz)</a> — Photograph: Frank C. Müller, Baden-Baden; Bearbeiter: Rainer Zenz · CC BY-SA 2.5</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Collapsible_top_hat_IMGP9647.jpg" target="_blank" rel="noopener">Zylinder</a> — Nikodem Nijaki · CC BY-SA 3.0</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Sauschneider_Adlerflaum.jpg" target="_blank" rel="noopener">Hut mit Feder</a> — Archiv Familie Ronacher · Copyrighted free use</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Farliberty2.jpg" target="_blank" rel="noopener">T-Shirt blau</a> — Farliberty · CC BY-SA 3.0</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:TieDyeShirtMpegMan.jpg" target="_blank" rel="noopener">T-Shirt orange</a> — The original uploader was MpegMan at English Wikipedia. · CC BY-SA 3.0</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Lender%27s_Chicago_Tee_Shirt_(9798642225).jpg" target="_blank" rel="noopener">T-Shirt gelb</a> — Carl Lender · CC BY 2.0</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Jean_jacket.jpg" target="_blank" rel="noopener">Jeansjacke</a> — NikosLikomitros · CC0</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Jack_Wolfskin,_OutDoor_2018,_Friedrichshafen_(1X7A0404).jpg" target="_blank" rel="noopener">Regenjacke</a> — Matti Blume · CC BY-SA 4.0</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:(US)_JACKET,_FIELD,_OD_(SECOND_TYPE_-_STOCK_No_55-J-200-55-J-304),_2002.1766.jpg" target="_blank" rel="noopener">Jacke olivgrün</a> — Talon Zipper, fabricant · CC0</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Herbstblatt_Socken.jpg" target="_blank" rel="noopener">Socken grün</a> — Kara Babcock · CC BY 2.0</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:2008_Taiwan_Designers_Week_Having_a_Perfect_Life_is_Easy_Two_Left_Flip_Flop.jpg" target="_blank" rel="noopener">Socken gestreift</a> — Rico Shen · CC BY-SA 4.0</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Hand-knitted_Himachali_socks,4.jpg" target="_blank" rel="noopener">Socken bunt</a> — Rajani Gairshail · CC BY-SA 4.0</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Black_Leather_Coat_of_Charles_A._Lindbergh_-_DPLA_-_eec840e73527f044387d2568bbdb7f20_(page_1).jpg" target="_blank" rel="noopener">Mantel</a> — Spalding · Public domain</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Polo_Cowichan_Hat.jpg" target="_blank" rel="noopener">Mütze</a> — Menswear Market · CC BY 2.0</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Arnaud_Rousseau_Dress_Shirt_with_a_Modern_Spread_Collar.jpg" target="_blank" rel="noopener">Hemd</a> — Ashjini · CC BY-SA 3.0</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:ASICS_GEL-Kayano_19.jpg" target="_blank" rel="noopener">Schuhe</a> — Tiia Monto · CC BY-SA 4.0</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:CapFlagger.jpg" target="_blank" rel="noopener">Kappe</a> — Barogers · Public domain</li>
+    </ul>
+  </footer>
+</div>
+<script>
+/* Teil 1 · Wetter */
+
+(function(){
+  "use strict";
+  /* ---------- tema ---------- */
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem("wx-theme"); if (saved) root.setAttribute("data-theme", saved); } catch(e){}
+  var tbtn = document.getElementById("wx-theme");
+  if (tbtn) tbtn.addEventListener("click", function(){
+    var cur = root.getAttribute("data-theme") ||
+      (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("wx-theme", next); } catch(e){}
+  });
+
+  /* ---------- voz ---------- */
+  var deVoice = null;
+  function pickVoice(){
+    if (!("speechSynthesis" in window)) return;
+    var vs = speechSynthesis.getVoices();
+    deVoice = vs.filter(function(v){ return /^de(-|_)DE/i.test(v.lang); })[0] ||
+              vs.filter(function(v){ return /^de/i.test(v.lang); })[0] || null;
+  }
+  if ("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function say(text){
+    if (!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text.replace(/−/g,"minus "));
+    u.lang = "de-DE"; u.rate = .9; if (deVoice) u.voice = deVoice;
+    speechSynthesis.speak(u);
+  }
+
+  /* ---------- íconos SVG ---------- */
+  var CLOUD = "M20 46h32a11 11 0 0 0 1-22 15 15 0 0 0-28-4 12 12 0 0 0-5 26z";
+  function cloud(dx, dy, s, dark){
+    return '<path d="'+CLOUD+'" transform="translate('+dx+' '+dy+') scale('+s+')" fill="'+(dark?'var(--cloud-dark)':'var(--cloud)')+'" stroke="var(--edge)" stroke-width="'+(2.4/s)+'" stroke-linejoin="round"/>';
+  }
+  function sun(cx, cy, r){
+    var rays = "";
+    for (var i=0;i<8;i++){
+      var a = i*Math.PI/4, x1=cx+Math.cos(a)*(r+5), y1=cy+Math.sin(a)*(r+5), x2=cx+Math.cos(a)*(r+12), y2=cy+Math.sin(a)*(r+12);
+      rays += '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="var(--sun)" stroke-width="4" stroke-linecap="round"/>';
+    }
+    return rays + '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="var(--sun)" stroke="var(--edge)" stroke-width="2.4"/>';
+  }
+  function flake(cx, cy, r){
+    var s = "";
+    for (var i=0;i<3;i++){
+      var a = i*Math.PI/3;
+      s += '<line x1="'+(cx+Math.cos(a)*r).toFixed(1)+'" y1="'+(cy+Math.sin(a)*r).toFixed(1)+'" x2="'+(cx-Math.cos(a)*r).toFixed(1)+'" y2="'+(cy-Math.sin(a)*r).toFixed(1)+'" stroke="#fff" stroke-width="3" stroke-linecap="round"/>';
+    }
+    return s;
+  }
+  function thermo(level, color, extra, label){
+    // level 0..1
+    var top = 10, bottom = 58, h = (bottom-top)*level;
+    return '<rect x="14" y="6" width="14" height="58" rx="7" fill="#fff" stroke="var(--edge)" stroke-width="2.4"/>' +
+      '<rect x="18" y="'+(bottom-h).toFixed(1)+'" width="6" height="'+(h+4).toFixed(1)+'" fill="'+color+'"/>' +
+      '<circle cx="21" cy="66" r="9" fill="'+color+'" stroke="var(--edge)" stroke-width="2.4"/>' +
+      (label ? '<text x="34" y="26" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="#fff" stroke="var(--edge)" stroke-width=".6" paint-order="stroke">'+label+'</text>' : '') +
+      (extra || "");
+  }
+  var ICONS = {
+    regen: cloud(0,0,1) + '<g stroke="var(--rain)" stroke-width="3.4" stroke-linecap="round"><line x1="26" y1="54" x2="22" y2="64"/><line x1="38" y1="54" x2="34" y2="66"/><line x1="50" y1="54" x2="46" y2="64"/></g>',
+    hagel: cloud(0,0,1) + '<g fill="#fff" stroke="var(--edge)" stroke-width="1.6"><circle cx="25" cy="57" r="3.6"/><circle cx="38" cy="62" r="4.2"/><circle cx="50" cy="56" r="3.4"/><circle cx="31" cy="68" r="3"/></g>',
+    schnee: cloud(0,0,1) + flake(28,60,7) + flake(46,62,6),
+    neblig: cloud(8,-6,.8) + '<g stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none"><path d="M10 42q8-4 16 0t16 0 16 0"/><path d="M14 52q8-4 16 0t16 0 16 0"/><path d="M8 62q8-4 16 0t16 0 16 0"/></g>',
+    sonnig: sun(36,36,14),
+    windig: '<g stroke="var(--edge)" stroke-width="2.4" stroke-linejoin="round"><line x1="20" y1="16" x2="20" y2="66" stroke-linecap="round"/><path d="M20 20l38 6v12l-38 6z" fill="#fff"/><path d="M33 22v19M45 24v15" stroke="var(--guinda)" stroke-width="4"/></g><g stroke="#fff" stroke-width="3" stroke-linecap="round"><line x1="2" y1="52" x2="16" y2="52"/><line x1="40" y1="54" x2="66" y2="54"/><line x1="48" y1="62" x2="62" y2="62"/></g>',
+    bewoelkt: cloud(-6,-10,.8) + cloud(14,10,.9),
+    gewitter: cloud(0,0,1) + '<path d="M38 44l-8 14h7l-5 13 13-17h-7l5-10z" fill="var(--sun)" stroke="var(--edge)" stroke-width="2" stroke-linejoin="round"/><g stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M10 50q-3 5 0 10"/><path d="M62 50q3 5 0 10"/></g>',
+    heiss: thermo(.92,"#d4351c", sun(52,24,7)),
+    t31: thermo(.82,"#d4351c", "", "+31°C"),
+    warm: thermo(.68,"#e08a12", sun(52,26,6)),
+    t25: thermo(.62,"#c8a812", "", "+25°C"),
+    kuehl: thermo(.42,"#2f9a8a", cloud(28,12,.5)),
+    t8: thermo(.36,"#2f9a8a", "", "+8°C"),
+    kalt: thermo(.18,"#3b7fd4", flake(50,26,8)),
+    tm2: thermo(.1,"#3b7fd4", "", "−2°C")
+  };
+  function icon(key){ return '<svg viewBox="0 0 72 76" role="img" aria-hidden="true">' + ICONS[key] + '</svg>'; }
+
+  document.querySelectorAll("[data-icon]").forEach(function(el){ el.innerHTML = icon(el.getAttribute("data-icon")); });
+
+  /* ---------- datos ---------- */
+  var WEATHER = [
+    {k:"regen",    noun:"der Regen",    say:"Es regnet.",            ex:"Heute regnet es. Ich brauche einen Regenschirm.", es:"Llueve."},
+    {k:"sonnig",   noun:"die Sonne",    say:"Es ist sonnig.",        ex:"Es ist sonnig. Wir gehen in den Park.", es:"Hace sol."},
+    {k:"schnee",   noun:"der Schnee",   say:"Es schneit.",           ex:"Im Januar schneit es in Berlin.", es:"Nieva."},
+    {k:"bewoelkt", noun:"die Wolke",    say:"Es ist bewölkt.",       ex:"Es ist bewölkt, aber es regnet nicht.", es:"Está nublado."},
+    {k:"windig",   noun:"der Wind",     say:"Es ist windig.",        ex:"Es ist sehr windig. Mach das Fenster zu!", es:"Hace viento."},
+    {k:"neblig",   noun:"der Nebel",    say:"Es ist neblig.",        ex:"Am Morgen ist es oft neblig.", es:"Hay niebla."},
+    {k:"gewitter", noun:"das Gewitter", say:"Es donnert und blitzt.",ex:"Am Abend donnert und blitzt es.", es:"Truena y relampaguea (hay tormenta)."},
+    {k:"hagel",    noun:"der Hagel",    say:"Es hagelt.",            ex:"Im April hagelt es manchmal.", es:"Graniza."}
+  ];
+  var TEMPS = [
+    {k:"heiss", noun:"heiß",  say:"Es ist heiß.",          ex:"Es ist heiß. Ich trinke viel Wasser.", es:"Hace mucho calor."},
+    {k:"t31",   noun:"31 °C", say:"Es sind 31 Grad.",      ex:"In Mérida sind es heute 31 Grad.", es:"Hace 31 grados."},
+    {k:"warm",  noun:"warm",  say:"Es ist warm.",          ex:"Es ist warm. Ich brauche keine Jacke.", es:"Hace calor (agradable)."},
+    {k:"t25",   noun:"25 °C", say:"Es sind 25 Grad.",      ex:"Es sind 25 Grad und sonnig. Super!", es:"Hace 25 grados."},
+    {k:"kuehl", noun:"kühl",  say:"Es ist kühl.",          ex:"Am Abend ist es kühl.", es:"Está fresco."},
+    {k:"t8",    noun:"+8 °C", say:"Es sind plus 8 Grad.",  ex:"Morgen sind es nur plus 8 Grad.", es:"Hace 8 grados (sobre cero)."},
+    {k:"kalt",  noun:"kalt",  say:"Es ist kalt.",          ex:"Es ist kalt. Zieh einen Pullover an!", es:"Hace frío."},
+    {k:"tm2",   noun:"−2 °C", say:"Es sind minus 2 Grad.", ex:"In der Nacht sind es minus 2 Grad.", es:"Hace 2 grados bajo cero."}
+  ];
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  function lexCards(list, el){
+    el.innerHTML = list.map(function(w){
+      return '<article class="lex-card"><div class="lex-pic"><span class="lex-noun">'+esc(w.noun)+'</span>'+icon(w.k)+'</div>' +
+        '<div class="lex-body"><div class="lex-say"><strong>'+esc(w.say)+'</strong>' +
+        '<button class="spk" data-say="'+esc(w.say)+'" aria-label="Anhören: '+esc(w.say)+'">🔊</button></div>' +
+        '<p class="lex-ex">'+esc(w.ex)+' <button class="spk" style="display:inline-grid;width:26px;height:26px;font-size:.75rem;vertical-align:middle" data-say="'+esc(w.ex)+'" aria-label="Beispiel anhören">🔊</button><i>'+esc(w.es)+'</i></p></div></article>';
+    }).join("");
+  }
+  lexCards(WEATHER, document.getElementById("wx-lex"));
+  lexCards(TEMPS, document.getElementById("wx-lex-temp"));
+
+  document.addEventListener("click", function(e){
+    var b = e.target.closest(".wx [data-say]");
+    if (b) say(b.getAttribute("data-say"));
+  });
+
+  /* ---------- temperatura ---------- */
+  function adjFor(t){ return t >= 30 ? "heiß" : t >= 18 ? "warm" : t >= 5 ? "kühl" : "kalt"; }
+  function gradSatz(t, inverted, prefix){
+    var verb, num;
+    if (t === 1)       { verb = "ist";  num = "ein"; }
+    else if (t === -1) { verb = "ist";  num = "minus ein"; }
+    else if (t === 0)  { verb = "sind"; num = "null"; }
+    else if (t < 0)    { verb = "sind"; num = "minus " + (-t); }
+    else               { verb = "sind"; num = String(t); }
+    return inverted ? prefix + " " + verb + " es " + num + " Grad." : "Es " + verb + " " + num + " Grad.";
+  }
+  function colorFor(t){ return t >= 30 ? "#d4351c" : t >= 18 ? "#e08a12" : t >= 5 ? "#2f9a8a" : "#3b7fd4"; }
+  var range = document.getElementById("wx-temp"), read = document.getElementById("wx-temp-read"), th = document.getElementById("wx-thermo");
+  function drawTemp(){
+    var t = parseInt(range.value, 10), lvl = (t + 15) / 55, c = colorFor(t);
+    var top = 14, bot = 170, y = bot - (bot - top) * lvl;
+    var ticks = "";
+    [-10,0,10,20,30,40].forEach(function(v){
+      var ty = bot - (bot-top)*((v+15)/55);
+      ticks += '<line x1="56" x2="64" y1="'+ty.toFixed(1)+'" y2="'+ty.toFixed(1)+'" stroke="var(--edge)" stroke-width="2"/>' +
+               '<text x="68" y="'+(ty+4).toFixed(1)+'" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink)">'+v+'</text>';
+    });
+    th.innerHTML = '<rect x="26" y="4" width="26" height="176" rx="13" fill="var(--card)" stroke="var(--edge)" stroke-width="3"/>' +
+      '<rect x="33" y="'+y.toFixed(1)+'" width="12" height="'+(bot - y + 20).toFixed(1)+'" rx="4" fill="'+c+'"/>' +
+      '<circle cx="39" cy="194" r="20" fill="'+c+'" stroke="var(--edge)" stroke-width="3"/>' + ticks;
+    read.innerHTML = esc(gradSatz(t)) + '<span class="adj">Es ist ' + adjFor(t) + '.</span>';
+  }
+  if (range){
+    range.addEventListener("input", drawTemp); drawTemp();
+    document.getElementById("wx-temp-say").addEventListener("click", function(){
+      var t = parseInt(range.value,10); say(gradSatz(t) + " Es ist " + adjFor(t) + ".");
+    });
+    document.getElementById("wx-temp-rand").addEventListener("click", function(){
+      range.value = Math.round(Math.random()*55) - 15; drawTemp();
+    });
+  }
+
+  /* ---------- corrección ---------- */
+  function norm(s){
+    return s.toLowerCase().replace(/ß/g,"ss").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue")
+      .replace(/[.,!?;:¡¿"']/g," ").replace(/\s+/g," ").trim();
+  }
+  var EXA = [
+    {noun:"der Regen",    a:["Es regnet."], given:true},
+    {noun:"die Sonne",    a:["Es ist sonnig.","Die Sonne scheint."]},
+    {noun:"der Schnee",   a:["Es schneit."]},
+    {noun:"die Wolke",    a:["Es ist bewölkt.","Es ist wolkig."]},
+    {noun:"der Wind",     a:["Es ist windig."]},
+    {noun:"der Nebel",    a:["Es ist neblig."]},
+    {noun:"das Gewitter", a:["Es donnert und blitzt.","Es blitzt und donnert.","Es gibt ein Gewitter."]},
+    {noun:"der Hagel",    a:["Es hagelt."]}
+  ];
+  var EXC = [
+    {pre:"Heute", post:"es. (regnen)", a:["regnet"]},
+    {pre:"In Moskau", post:"es im Winter. (schneien)", a:["schneit"]},
+    {pre:"Es", post:"30 Grad.", a:["sind"]},
+    {pre:"Es", post:"sehr windig.", a:["ist"]},
+    {pre:"Am Morgen", post:"es oft neblig.", a:["ist"]},
+    {pre:"Am Abend donnert und", post:"es. (blitzen)", a:["blitzt"]},
+    {pre:"In der Nacht", post:"es minus 5 Grad.", a:["sind"]},
+    {pre:"Im April", post:"es manchmal. (hageln)", a:["hagelt"]},
+    {pre:"Heute", post:"es bewölkt, aber nicht kalt.", a:["ist"]},
+    {pre:"In Manila", post:"es 32 Grad. Es ist heiß!", a:["sind"]}
+  ];
+  var rowsA = document.getElementById("wx-exA-rows");
+  rowsA.innerHTML = EXA.map(function(it, i){
+    return '<div class="row"><span class="n">'+(i+1)+'</span><span class="noun">'+esc(it.noun)+'</span>' +
+      '<input class="fill" '+(it.given?'readonly value="'+esc(it.a[0])+'"':'')+' aria-label="'+esc(it.noun)+'" autocomplete="off" autocapitalize="sentences" spellcheck="false">' +
+      '<span class="sol">'+esc(it.a[0])+'</span></div>';
+  }).join("");
+  var rowsC = document.getElementById("wx-exC-rows");
+  rowsC.innerHTML = EXC.map(function(it, i){
+    return '<div class="row"><span class="n">'+(i+1)+'</span><span>'+esc(it.pre)+'</span>' +
+      '<input class="fill short" aria-label="Lücke '+(i+1)+'" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+      '<span>'+esc(it.post)+'</span><span class="sol">'+esc(it.a[0])+'</span></div>';
+  }).join("");
+
+  var SETS = { A: {box:document.getElementById("wx-exA"), items:EXA}, C: {box:document.getElementById("wx-exC"), items:EXC} };
+  function inputsOf(set){ return set.box.querySelectorAll("input.fill"); }
+  function check(id){
+    var set = SETS[id], ins = inputsOf(set), ok = 0, n = 0;
+    ins.forEach(function(inp, i){
+      var it = set.items[i]; if (it.given) return; n++;
+      var v = norm(inp.value);
+      inp.classList.remove("ok","bad");
+      if (!v) return;
+      var right = it.a.some(function(a){ return norm(a) === v; });
+      inp.classList.add(right ? "ok" : "bad"); if (right) ok++;
+    });
+    var fb = set.box.querySelector(".fb");
+    fb.className = "fb " + (ok === n ? "good" : "mid");
+    fb.textContent = ok === n ? "Super! " + ok + " / " + n + " ☀️" : ok + " / " + n + " richtig — versuch es noch einmal.";
+  }
+  function show(id){
+    var set = SETS[id];
+    set.box.querySelectorAll(".sol").forEach(function(s, i){ if (!set.items[i].given) s.classList.toggle("show"); });
+  }
+  function reset(id){
+    var set = SETS[id];
+    inputsOf(set).forEach(function(inp, i){ if (!set.items[i].given){ inp.value = ""; inp.classList.remove("ok","bad"); } });
+    set.box.querySelectorAll(".sol").forEach(function(s){ s.classList.remove("show"); });
+    set.box.querySelector(".fb").textContent = "";
+  }
+  document.querySelectorAll(".wx [data-check]").forEach(function(b){ b.addEventListener("click", function(){ check(b.dataset.check); }); });
+  document.querySelectorAll(".wx [data-show]").forEach(function(b){ b.addEventListener("click", function(){ show(b.dataset.show); }); });
+  document.querySelectorAll(".wx [data-reset]").forEach(function(b){ b.addEventListener("click", function(){ reset(b.dataset.reset); }); });
+  [rowsA, rowsC].forEach(function(box){
+    box.addEventListener("keydown", function(e){
+      if (e.key !== "Enter") return;
+      var all = Array.prototype.slice.call(box.querySelectorAll("input.fill:not([readonly])"));
+      var i = all.indexOf(e.target); if (i > -1 && all[i+1]) all[i+1].focus();
+    });
+  });
+
+  /* ---------- quiz ---------- */
+  function shuffle(a){ a = a.slice(); for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  var WSAYS = WEATHER.map(function(w){ return w.say; });
+  var ADJ = [{k:"heiss",say:"Es ist heiß."},{k:"warm",say:"Es ist warm."},{k:"kuehl",say:"Es ist kühl."},{k:"kalt",say:"Es ist kalt."}];
+  function numQ(){
+    var t = [-8,-5,-3,-2,3,6,8,12,15,19,22,25,28,31,34,36][Math.floor(Math.random()*16)];
+    var lvl = (t + 15) / 55, label = (t > 0 ? "+" : "−") + Math.abs(t) + "°C";
+    var right = gradSatz(t);
+    var trap1 = right.replace(" sind ", " ist ");
+    var trap2 = t < 0 ? gradSatz(-t) : gradSatz(t + 10);
+    var trap3 = "Es ist " + (adjFor(t) === "heiß" ? "kalt" : adjFor(t) === "kalt" ? "heiß" : "kalt") + ".";
+    return { svg: '<svg viewBox="0 0 72 76" aria-hidden="true">' + thermo(Math.max(.08, lvl), colorFor(t), "", label) + '</svg>',
+             right: right, opts: shuffle([right, trap1, trap2, trap3]) };
+  }
+  function buildQuiz(){
+    var pool = shuffle(WEATHER).slice(0, 5).map(function(w){
+      var others = shuffle(WSAYS.filter(function(s){ return s !== w.say; })).slice(0, 3);
+      return { svg: icon(w.k), right: w.say, opts: shuffle([w.say].concat(others)) };
+    });
+    shuffle(ADJ).slice(0, 2).forEach(function(a){
+      var others = shuffle(ADJ.filter(function(x){ return x !== a; })).slice(0, 2).map(function(x){ return x.say; });
+      pool.push({ svg: icon(a.k), right: a.say, opts: shuffle([a.say, others[0], others[1], a.say.replace("Es ist", "Es sind")]) });
+    });
+    for (var i=0;i<3;i++) pool.push(numQ());
+    return shuffle(pool);
+  }
+  var Q = [], qi = 0, qok = 0, qres = [];
+  var qpic = document.getElementById("wx-qpic"), qopts = document.getElementById("wx-opts"),
+      qnext = document.getElementById("wx-next"), qfb = document.getElementById("wx-qfb"), meter = document.getElementById("wx-meter");
+  function drawMeter(){
+    meter.innerHTML = Q.map(function(_, i){ return '<i class="'+(qres[i]===true?'ok':qres[i]===false?'ko':i===qi?'now':'')+'"></i>'; }).join("");
+  }
+  function showQ(){
+    var q = Q[qi];
+    qpic.innerHTML = q.svg;
+    qopts.innerHTML = q.opts.map(function(o){ return '<button class="opt">'+esc(o)+'</button>'; }).join("");
+    qnext.hidden = true; qfb.textContent = ""; qfb.className = "fb"; drawMeter();
+  }
+  qopts.addEventListener("click", function(e){
+    var b = e.target.closest(".opt"); if (!b || b.disabled) return;
+    var q = Q[qi], good = b.textContent === q.right;
+    qopts.querySelectorAll(".opt").forEach(function(o){ o.disabled = true; if (o.textContent === q.right) o.classList.add("right"); });
+    if (!good) b.classList.add("wrong");
+    qres[qi] = good; if (good) qok++;
+    say(q.right);
+    qfb.className = "fb " + (good ? "good" : "mid");
+    qfb.textContent = good ? "Richtig!" : "Fast! Richtig ist: " + q.right;
+    drawMeter();
+    qnext.hidden = false;
+    qnext.textContent = qi === Q.length - 1 ? "Ergebnis →" : "Weiter →";
+    qnext.focus();
+  });
+  qnext.addEventListener("click", function(){
+    if (qi < Q.length - 1){ qi++; showQ(); return; }
+    qpic.innerHTML = icon(qok >= 8 ? "sonnig" : qok >= 5 ? "bewoelkt" : "regen");
+    qopts.innerHTML = '<p style="font-family:var(--display);font-size:1.6rem;font-weight:900;margin:0">' + qok + ' / ' + Q.length + '</p>' +
+      '<p style="margin:0">' + (qok >= 8 ? "Sehr gut — bei dir ist es sonnig!" : qok >= 5 ? "Gut! Noch ein bisschen bewölkt." : "Es regnet noch … Probier es noch einmal!") + '</p>' +
+      '<button class="btn primary" id="wx-again" style="justify-self:start">↺ Noch einmal</button>';
+    qnext.hidden = true; qfb.textContent = "";
+    document.getElementById("wx-again").addEventListener("click", startQuiz);
+  });
+  function startQuiz(){ Q = buildQuiz(); qi = 0; qok = 0; qres = []; showQ(); }
+  startQuiz();
+
+  /* ---------- wetter-app ---------- */
+  var CITIES = ["Manila","New York","Berlin","Mexiko-Stadt","Wien","Zürich","Hamburg","Moskau","Madrid","Buenos Aires","Tokio","Oaxaca","Toronto","London","Rom","Kairo"];
+  var COND = {
+    regen:    {min:5,  max:32, txt:function(c){ return "In "+c+" regnet es."; }},
+    sonnig:   {min:-4, max:38, txt:function(c){ return "In "+c+" ist es sonnig."; }},
+    schnee:   {min:-12,max:1,  txt:function(c){ return "In "+c+" schneit es."; }},
+    bewoelkt: {min:0,  max:28, txt:function(c){ return "In "+c+" ist es bewölkt."; }},
+    windig:   {min:0,  max:26, txt:function(c){ return "In "+c+" ist es windig."; }},
+    neblig:   {min:-3, max:12, txt:function(c){ return "In "+c+" ist es neblig."; }},
+    gewitter: {min:15, max:33, txt:function(c){ return "In "+c+" donnert und blitzt es."; }},
+    hagel:    {min:3,  max:15, txt:function(c){ return "In "+c+" hagelt es."; }}
+  };
+  var CKEYS = Object.keys(COND);
+  function card(city, k, fixedT){
+    var c = COND[k], t = fixedT != null ? fixedT : c.min + Math.floor(Math.random()*(c.max - c.min + 1));
+    var deg = (t < 0 ? "−" : "") + Math.abs(t) + "°";
+    var adj = adjFor(t), sehr = (t >= 34 || t <= -5) ? "sehr " : "";
+    var muster = c.txt(city) + " " + gradSatz(t) + " Es ist " + sehr + adj + ".";
+    return '<article class="app"><div class="top"><div><div class="city">'+esc(city)+'</div><div class="deg">'+deg+'</div></div>'+icon(k)+'</div>' +
+      '<p class="muster">'+esc(muster)+'</p>' +
+      '<div class="row-btn"><button class="btn" data-open>👁 Muster</button><button class="btn" data-say="'+esc(muster)+'" aria-label="Muster anhören">🔊</button></div></article>';
+  }
+  var apps = document.getElementById("wx-apps");
+  function deal(){
+    var cs = shuffle(CITIES.filter(function(c){ return c !== "Manila"; })).slice(0, 5), ks = shuffle(CKEYS);
+    apps.innerHTML = card("Manila", "regen", 32) + cs.map(function(c, i){ return card(c, ks[i]); }).join("");
+  }
+  apps.addEventListener("click", function(e){
+    var b = e.target.closest("[data-open]"); if (!b) return;
+    var a = b.closest(".app"); a.classList.toggle("open");
+    b.textContent = a.classList.contains("open") ? "🙈 Verstecken" : "👁 Muster";
+  });
+  document.getElementById("wx-shuffle").addEventListener("click", deal);
+  deal();
+})();
+
+</script>
+<script>
+/* Teil 2 · Kleider-Werkstatt */
+
+(() => {
+  const A = "assets/30nov26/kleider-assets/";
+  const $ = s => document.querySelector(s);
+  const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+
+  /* --- Theme --- */
+  const root = document.documentElement;
+  try {
+    const saved = localStorage.getItem("kw-theme");
+    root.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  } catch (e) { root.dataset.theme = "light"; }
+  $("#kwTheme").addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("kw-theme", root.dataset.theme); } catch (e) {}
+  });
+
+  /* --- Vorlesen --- */
+  function say(t) {
+    if (!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; u.rate = .9;
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("de"));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".say"); if (b) say(b.dataset.say);
+  });
+  const sayBtn = t => `<button class="say" data-say="${t.replace(/"/g, "&quot;")}" aria-label="Anhören">🔊</button>`;
+
+  /* --- Daten --- */
+  const ENDS = ["er", "es", "e", "en"];
+  const GROUPS = [
+    { key: "hut", g: "der", title: "Die Hüte", noun: "Hut", art: "der", nom: "er",
+      pics: [["hut-filz", "der Filzhut · braun", "Der Filzhut ist elegant."],
+             ["hut-zylinder", "der Zylinder · schwarz", "Der Zylinder ist altmodisch, aber cool."],
+             ["hut-feder", "der Hut mit Feder", "Die Feder ist witzig!"]] },
+    { key: "tshirt", g: "das", title: "Die T-Shirts", noun: "T-Shirt", art: "das", nom: "es",
+      pics: [["tshirt-gelb", "das T-Shirt mit Spruch · gelb", "Der Spruch gefällt mir!"],
+             ["tshirt-blau", "das Batik-T-Shirt · blau", "Die Farbe ist schön."],
+             ["tshirt-orange", "das Batik-T-Shirt · orange", "Es ist bunt und fröhlich."]] },
+    { key: "jacke", g: "die", title: "Die Jacken", noun: "Jacke", art: "die", nom: "e",
+      pics: [["jacke-jeans", "die Jeansjacke · hellblau", "Die Jeansjacke ist cool."],
+             ["jacke-regen", "die Regenjacke · gelbgrün", "Die Regenjacke ist sportlich."],
+             ["jacke-gruen", "die Jacke · olivgrün", "Die Jacke ist warm."]] },
+    { key: "socken", g: "pl", title: "Die Socken", noun: "Socken", art: "die (Pl.)", nom: "e", plural: true,
+      pics: [["socken-streifen", "die Socken · gestreift", "Die Streifen sind witzig."],
+             ["socken-gruen", "die Socken · grün, gemustert", "Sie sind warm."],
+             ["socken-bunt", "die Socken · bunt", "Sie sind sehr bunt!"]] }
+  ];
+  const art = { der: "Der", das: "Das", die: "Die", pl: "Die" };
+
+  /* --- Chips --- */
+  function chips(answer, onOk, hintEl, hint) {
+    const w = el("span", "chips");
+    ENDS.forEach(x => {
+      const c = el("button", "chip", "-" + x);
+      c.type = "button";
+      c.addEventListener("click", () => {
+        if (x === answer) {
+          w.querySelectorAll(".chip").forEach(k => k.disabled = true);
+          w.replaceWith(Object.assign(el("span", "filled", x)));
+          if (hintEl) hintEl.textContent = "";
+          onOk();
+        } else {
+          c.classList.remove("no"); void c.offsetWidth; c.classList.add("no");
+          if (hintEl) { hintEl.style.color = ""; hintEl.textContent = hint; }
+        }
+      });
+      w.append(c);
+    });
+    return w;
+  }
+
+  /* --- 2 · Ausstellung --- */
+  GROUPS.forEach(G => {
+    const box = el("div", "kw-group g-" + G.g);
+    const head = el("div", "kw-group-h", `<span class="kw-art">${G.art}</span><h3 style="margin:0">${G.title}</h3>`);
+    const q = el("p", "kw-q");
+    const hint = el("p", "kw-hint"); hint.setAttribute("aria-live", "polite");
+    const verb = G.plural ? "gefallen" : "gefällt";
+    const qText = `Welch${G.nom} ${G.noun} ${verb} dir am besten?`;
+    const pics = el("div", "kw-pics locked");
+    const ans = el("div", "kw-answer");
+    q.append(el("span", "stem", "Welch"));
+    q.append(chips(G.nom, () => {
+      pics.classList.remove("locked");
+      q.insertAdjacentHTML("beforeend", " " + sayBtn(qText));
+      hint.textContent = "Richtig! Jetzt klick auf dein Lieblingsstück.";
+      hint.style.color = "var(--teal)";
+    }, hint, `${G.noun} → ${G.art.replace(" (Pl.)", "")} … die Endung kommt vom Artikel.`));
+    q.append(el("span", "", ` ${G.noun} <b>${verb}</b> dir am besten?`));
+
+    G.pics.forEach(([img, cap, comment]) => {
+      const b = el("button", "kw-pic", `<img src="${A}${img}.jpg" alt="${cap}" loading="lazy"><span>${cap}</span>`);
+      b.type = "button";
+      b.addEventListener("click", () => {
+        if (pics.classList.contains("locked")) { hint.style.color = ""; hint.textContent = "Zuerst die Frage: Welch… ?"; return; }
+        pics.querySelectorAll(".kw-pic").forEach(p => p.classList.remove("chosen"));
+        b.classList.add("chosen");
+        ans.classList.add("show");
+        ans.innerHTML = "";
+        const p1 = el("p", "", "<b>□</b> Dies");
+        const full = `Dies${G.nom} hier! ${comment}`;
+        p1.append(chips(G.nom, () => {
+          p1.insertAdjacentHTML("beforeend", ` hier! ${comment} ${sayBtn(full)}`);
+          const alt = el("p", "", `<span class="es">oder kürzer: <b>${art[G.g]} hier.</b></span>`);
+          ans.append(alt);
+        }, hint, `Gleiche Endung wie in der Frage: Welch${G.nom} → Dies…`));
+        ans.append(p1);
+      });
+      pics.append(b);
+    });
+    box.append(head, q, hint, pics, ans);
+    $("#kwGroups").append(box);
+  });
+
+  /* --- 3 · Lücken --- */
+  const ITEMS = [
+    ["mantel", ["Welch", "er", " Mantel gefällt dir?"], ["Dies", "er", " hier. Er ist elegant."]],
+    ["mantel", ["Welch", "en", " Mantel findest du schön?"], ["Dies", "en", " hier."]],
+    ["hemd", ["Welch", "es", " Hemd gefällt dir?"], ["Dies", "es", ". Die Farbe ist toll!"]],
+    ["muetze", ["Welch", "e", " Mütze findest du schön?"], ["Dies", "e", " hier. Das Muster ist toll!"]],
+    ["schuhe", ["Welch", "e", " Schuhe gefallen dir?"], ["Dies", "e", ". Sie sind sportlich."]],
+    ["hut-zylinder", ["Welch", "en", " Hut findest du elegant?"], ["Dies", "en", " hier, den Zylinder."]],
+    ["tshirt-gelb", ["Welch", "es", " T-Shirt findest du am schönsten?"], ["Dies", "es", ". Der Spruch ist witzig."]],
+    ["kappe", ["Welch", "e", " Kappe gefällt dir?"], ["Dies", "e", " hier. Rot ist super."]],
+    ["socken-streifen", ["Welch", "e", " Socken findest du bunt?"], ["Dies", "e", ". Sie sind gestreift."]],
+    ["jacke-regen", ["Welch", "e", " Jacke gefällt dir am besten?"], ["Dies", "e", " hier, die Regenjacke."]]
+  ];
+  const line = ([a, end, b]) => `${a}<input class="end" data-a="${end}" aria-label="Endung" autocomplete="off" spellcheck="false">${b}<span class="sol">(${a}${end})</span>`;
+  ITEMS.forEach(([img, q, r], i) => {
+    const it = el("div", "kw-item",
+      `<img src="${A}${img}.jpg" alt="" loading="lazy">
+       <div class="lines">
+         <p><span class="n">${String(i + 1).padStart(2, "0")}</span><b>○</b> ${line(q)}</p>
+         <p><span class="n"></span><b>□</b> ${line(r)}</p>
+       </div>`);
+    $("#kwList").append(it);
+  });
+  const norm = v => v.trim().toLowerCase().replace(/^-/, "");
+  $("#kwCheck").addEventListener("click", () => {
+    const ins = [...document.querySelectorAll("#kwList input.end")];
+    let ok = 0;
+    ins.forEach(i => {
+      const good = norm(i.value) === i.dataset.a;
+      i.classList.toggle("ok", good); i.classList.toggle("no", !good && i.value.trim() !== "");
+      if (good) ok++;
+    });
+    const fb = $("#kwFb");
+    fb.textContent = `${ok} / ${ins.length} richtig`;
+    fb.className = "fb " + (ok === ins.length ? "good" : "mid");
+  });
+  $("#kwShow").addEventListener("click", () => document.querySelectorAll("#kwList .sol").forEach(s => s.classList.toggle("show")));
+  $("#kwReset").addEventListener("click", () => {
+    document.querySelectorAll("#kwList input.end").forEach(i => { i.value = ""; i.className = "end"; });
+    document.querySelectorAll("#kwList .sol").forEach(s => s.classList.remove("show"));
+    $("#kwFb").textContent = "";
+  });
+
+  /* --- 4 · gefällt / gefallen --- */
+  const GG = [
+    ["mantel", "Der Mantel", " mir.", "gefällt"],
+    ["schuhe", "Die Schuhe", " mir nicht.", "gefallen"],
+    ["tshirt-orange", "", " dir das T-Shirt?", "Gefällt"],
+    ["socken-bunt", "Die Socken", " mir sehr!", "gefallen"],
+    ["muetze", "Welche Mütze", " dir?", "gefällt"],
+    ["hut-filz", "Welche Hüte", " dir?", "gefallen"],
+    ["hemd", "Das Hemd und die Kappe", " mir.", "gefallen"],
+    ["jacke-jeans", "Die Jeansjacke", " mir am besten.", "gefällt"]
+  ];
+  let ggOk = 0;
+  GG.forEach(([img, a, b, sol]) => {
+    const c = el("div", "card");
+    const gap = el("span", "gap", "…");
+    const p = el("p");
+    if (a) p.append(a + " ");
+    p.append(gap); p.append(b);
+    const btns = el("div", "chips");
+    ["gefällt", "gefallen"].forEach(opt => {
+      const k = el("button", "chip", opt); k.type = "button";
+      k.addEventListener("click", () => {
+        if (opt.toLowerCase() === sol.toLowerCase()) {
+          gap.textContent = sol; gap.classList.add("filled");
+          btns.querySelectorAll(".chip").forEach(x => x.disabled = true);
+          k.classList.add("ok");
+          ggOk++;
+          $("#kwGGFb").textContent = `${ggOk} / ${GG.length} richtig`;
+          $("#kwGGFb").className = "fb " + (ggOk === GG.length ? "good" : "mid");
+          say((a ? a + " " : "") + sol + b);
+        } else { k.classList.remove("no"); void k.offsetWidth; k.classList.add("no"); }
+      });
+      btns.append(k);
+    });
+    const t = el("div", "txt"); t.append(p, btns);
+    c.append(Object.assign(el("img"), { src: A + img + ".jpg", alt: "", loading: "lazy" }), t);
+    $("#kwGG").append(c);
+  });
+
+  /* --- 5 · Sprechen --- */
+  let cur = null, shown = false;
+  function round() {
+    let G;
+    do { G = GROUPS[Math.floor(Math.random() * GROUPS.length)]; } while (GROUPS.length > 1 && cur && G === cur.G);
+    const idx = [0, 1, 2].sort(() => Math.random() - .5).slice(0, 2);
+    cur = { G, a: G.pics[idx[0]], b: G.pics[idx[1]] };
+    $("#kwPair").innerHTML = [cur.a, cur.b].map((p, i) =>
+      `<figure><img src="${A}${p[0]}.jpg" alt="${p[1]}"><figcaption>${i ? "B" : "A"} · ${p[1]}</figcaption></figure>`).join("");
+    shown = false; paint();
+  }
+  function paint() {
+    const G = cur.G, verb = G.plural ? "gefallen" : "gefällt";
+    const akk = G.g === "der" ? "en" : G.nom;
+    const s = x => shown ? `<span class="filled">${x}</span>` : `<span class="blank">…</span>`;
+    $("#tq").innerHTML = `Welch${s(G.nom)} ${G.noun} ${verb} dir am besten?`;
+    $("#ta").innerHTML = `<span class="es">(A)</span> Dies${s(G.nom)} hier ${G.plural ? "sind" : "ist"} … ${G.plural ? "Sie gefallen" : (G.g === "der" ? "Er" : G.g === "das" ? "Es" : "Sie") + " gefällt"} mir!`;
+    $("#tb").innerHTML = `<span class="es">(B)</span> Findest du? Ich finde dies${s(akk)} schöner. Die Farbe ist …`;
+  }
+  $("#kwNext").addEventListener("click", round);
+  $("#kwReveal").addEventListener("click", () => { shown = !shown; paint(); });
+  round();
+
+  /* --- 6 · Wörter --- */
+  const VOC = [
+    ["hut-filz", "der", "der Hut", "die Hüte"], ["mantel", "der", "der Mantel", "die Mäntel"],
+    ["tshirt-blau", "das", "das T-Shirt", "die T-Shirts"], ["hemd", "das", "das Hemd", "die Hemden"],
+    ["jacke-jeans", "die", "die Jacke", "die Jacken"], ["muetze", "die", "die Mütze", "die Mützen"],
+    ["kappe", "die", "die Kappe", "die Kappen"], ["socken-gruen", "pl", "die Socken", "Sg.: die Socke"],
+    ["schuhe", "pl", "die Schuhe", "Sg.: der Schuh"]
+  ];
+  VOC.forEach(([img, g, w, pl]) => {
+    $("#kwVocab").append(el("figure", "g-" + g,
+      `<img src="${A}${img}.jpg" alt="" loading="lazy"><figcaption><b>${w}</b> ${sayBtn(w)}<br><span class="es">${pl}</span></figcaption>`));
+  });
+
+})();
+
+</script>
+<script>
+(function(){
+  var links = document.querySelectorAll(".tg-nav a[data-part]");
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (!e.isIntersecting) return;
+      links.forEach(function(a){ a.classList.toggle("on", a.dataset.part === e.target.id); });
+    });
+  }, {rootMargin:"-45% 0px -50% 0px"});
+  ["teil-wetter","teil-kleider"].forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
+})();
+</script>
+</body>
+</html>
